@@ -198,6 +198,40 @@
   .fcard.light .rows { color: var(--muted); }
   .fcard.light p { color: var(--text); }
   .fcard.light .rows { border-top-color: var(--line); }
+  /* OSM Business Forum: scheda larga (scena a sinistra, testo a destra) con "Coming soon" */
+  .fcard.wide { grid-column: 1 / -1; flex-direction: row; background: linear-gradient(120deg, var(--navy-2), #1F3760); border-color: rgba(246, 241, 231, .28); }
+  .fcard.wide .scene { flex: 0 0 52%; height: auto; min-height: 300px; border-bottom: 0; border-right: 1px solid rgba(246, 241, 231, .12); align-items: center; }
+  .fcard.wide .scene svg { max-width: 520px; height: 230px; }
+  .fcard.wide .num { left: 24px; right: auto; }
+  .fcard.wide .fbody { justify-content: center; }
+  .scene .beam { fill: #F6F1E7; opacity: .1; transform-box: view-box; transform-origin: 50% 0; }
+  .scene .beam.b1 { transform-origin: 150px 0; animation: beamL 5s ease-in-out infinite; }
+  .scene .beam.b2 { transform-origin: 370px 0; animation: beamR 5s ease-in-out infinite; }
+  @keyframes beamL { 0%, 100% { transform: rotate(-8deg); opacity: .06; } 50% { transform: rotate(10deg); opacity: .16; } }
+  @keyframes beamR { 0%, 100% { transform: rotate(8deg); opacity: .06; } 50% { transform: rotate(-10deg); opacity: .16; } }
+  .scene .speaker-h { opacity: 1; animation: none; }
+  .scene .crowd .head { animation-duration: 2.8s; }
+  .scene .crowd .head:nth-child(odd) { animation-delay: .4s; } .scene .crowd .head:nth-child(3n) { animation-delay: 1.2s; } .scene .crowd .head:nth-child(5n) { animation-delay: 1.9s; }
+  .soon { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--navy); background: var(--ivory); padding: 8px 14px; position: relative; overflow: hidden; }
+  .soon i { width: 8px; height: 8px; border-radius: 50%; background: #E0565B; animation: livePulse 1.4s ease-in-out infinite; }
+  .soon::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .8), transparent); transform: skewX(-20deg); animation: soonSweep 3.5s ease-in-out infinite; }
+  @keyframes soonSweep { 0% { left: -60%; } 50%, 100% { left: 140%; } }
+  /* Workshop: imbuto che trasforma i contatti in clienti, quaderni e penna che scrive */
+  .scene .drop circle { fill: #F6F1E7; animation: dropIn 3s ease-in infinite; transform-box: fill-box; }
+  .scene .drop circle:nth-child(2) { animation-delay: .5s; } .scene .drop circle:nth-child(3) { animation-delay: 1s; }
+  @keyframes dropIn { 0% { transform: translateY(-14px); opacity: 0; } 20% { opacity: 1; } 70% { transform: translateY(46px); opacity: 1; } 100% { transform: translateY(70px); opacity: 0; } }
+  .scene .coin { fill: #C98A2B; animation: coinPop 3s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes coinPop { 0%, 70% { transform: scale(0); opacity: 0; } 80% { transform: scale(1.4); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+  .scene .pen { transform-box: fill-box; transform-origin: 0 100%; animation: write 1.8s ease-in-out infinite; }
+  @keyframes write { 0%, 100% { transform: translateX(0) rotate(0); } 50% { transform: translateX(-6px) rotate(-4deg); } }
+  .scene .note { animation: nod 3s ease-in-out infinite; transform-box: fill-box; } .scene .note.n2 { animation-delay: 1.2s; }
+  .fcard .wbtn { align-self: flex-start; margin-top: 8px; }
+  @media (max-width: 1080px) {
+    .fcard.wide { flex-direction: column; }
+    .fcard.wide .scene { flex: none; min-height: 0; height: 230px; border-right: 0; border-bottom: 1px solid rgba(246, 241, 231, .12); }
+    .fcard.wide .num { left: auto; right: 24px; }
+  }
+  @media (max-width: 640px) { .fcard.wide .scene { height: 190px; } .fcard.wide .scene svg { height: 180px; } }
   /* scene animate dei formati */
   .scene .ln { fill: none; stroke: #F6F1E7; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .scene .soft { opacity: .35; }
@@ -260,6 +294,7 @@
   .ag-kind i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--navy); flex-shrink: 0; }
   .ag-kind.day i { background: var(--navy); }
   .ag-kind.show i { background: #C98A2B; border-color: #C98A2B; }
+  .ag-kind.workshop i { background: #2E6B4F; border-color: #2E6B4F; }
   .ag-kind strong { color: var(--navy); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 11.5px; }
   .ag-title { font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.2; color: var(--ink); }
   .ag-go { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--navy); white-space: nowrap; }
@@ -564,7 +599,8 @@
       <a href="#calendario">Calendario</a>
       <a href="#team">Il Team</a>
       <a href="#club-territorio">I Club</a>
-      <a href="business-show.html">Business Show</a>
+      <a href="workshop-michele-tampieri.html">Workshop</a>
+      <a href="business-show-ai.html">Business Show</a>
       <a href="#contatti">Contatti</a>
       <a class="btn btn-dark" href="#iscriviti">Richiedi il tuo posto</a>
     </nav>
@@ -603,11 +639,11 @@
   </div>
 
   <!-- EVENTO SPECIALE: BUSINESS SHOW (sparisce da solo dopo la data) -->
-  <div class="special" id="special" data-fino="2026-11-27">
+  <div class="special" id="special" data-fino="2027-02-05">
     <div class="wrap">
-      <a class="band" href="business-show.html">
-        <div class="sd">27<small>Novembre</small></div>
-        <div class="st"><span>Evento speciale · Su iscrizione</span><b>Business Show</b><em>Relais Villa Valfiore · San Lazzaro di Savena</em></div>
+      <a class="band" href="business-show-ai.html">
+        <div class="sd">5<small>Febbraio</small></div>
+        <div class="st"><span>Evento speciale · Su iscrizione</span><b>Business Show · AI Edition</b><em>Relais Villa Valfiore · San Lazzaro di Savena · dalle 18:00</em></div>
         <span class="sgo">Scopri la serata</span>
       </a>
     </div>
@@ -694,7 +730,7 @@
     <span class="orb o2" aria-hidden="true"></span>
     <div class="wrap">
       <p class="eyebrow">I formati</p>
-      <h2>Quattro modi di vivere il Club.</h2>
+      <h2>Sei modi di vivere il Club.</h2>
       <p class="lead">Ogni incontro ha uno scopo diverso: dalla formazione in sala al confronto riservato a pochi.</p>
       <div class="fgrid">
         <article class="fcard">
@@ -776,6 +812,57 @@
             <div class="rows"><div><span>Avvisi sui prossimi incontri</span></div><div><span>Riservata a chi partecipa agli eventi</span></div></div>
           </div>
         </article>
+        <article class="fcard wide">
+          <span class="num" aria-hidden="true">05</span>
+          <div class="scene" aria-hidden="true">
+            <!-- workshop: lavagna a fogli con imbuto (dai contatti ai clienti) e tavolo di lavoro con quaderni -->
+            <svg viewBox="0 0 520 230">
+              <rect class="ln" x="190" y="20" width="140" height="120" rx="3"/>
+              <path class="ln" d="M214 140 L198 200 M306 140 L322 200 M260 140 V172"/>
+              <path class="ln funnel" d="M215 42 H305 L278 78 V112 L242 124 V78 Z"/>
+              <g class="drop"><circle cx="232" cy="34" r="3.5"/><circle cx="260" cy="30" r="3.5"/><circle cx="288" cy="34" r="3.5"/></g>
+              <circle class="coin" cx="260" cy="132" r="5"/>
+              <path class="ln soft" d="M60 200 H170 M350 200 H460"/>
+              <g class="note n1"><rect class="ln" x="74" y="150" width="52" height="40" rx="2"/><path class="ln soft" d="M84 162 H116 M84 172 H108 M84 182 H112"/></g>
+              <g class="note n2"><rect class="ln" x="394" y="150" width="52" height="40" rx="2"/><path class="ln soft" d="M404 162 H436 M404 172 H428 M404 182 H432"/></g>
+              <path class="ln pen" d="M140 186 L162 160 M136 190 L140 186"/>
+              <g><circle class="head" cx="100" cy="128" r="10"/><circle class="head" cx="420" cy="128" r="10"/></g>
+            </svg>
+          </div>
+          <div class="fbody">
+            <span class="freq">Evento speciale · Pratico</span>
+            <h3>Workshop</h3>
+            <p>Pomeriggi di lavoro pratico con speaker di livello: si parte da un metodo concreto e lo si applica subito alla propria azienda, con pochi posti per lavorare bene.</p>
+            <div class="rows"><div><span>Prossimo: mercoledì 20 gennaio 2027</span><span>14:30 – 18:30</span></div><div><span>Marketing plan 2027 · con Michele Tampieri e Carlo Partipilo Papalia</span></div></div>
+            <a class="btn btn-light wbtn" href="workshop-michele-tampieri.html">Scopri il Workshop</a>
+          </div>
+        </article>
+        <article class="fcard wide">
+          <span class="num" aria-hidden="true">06</span>
+          <div class="scene" aria-hidden="true">
+            <!-- conferenza: palco con relatore, fari che si muovono, platea piena -->
+            <svg viewBox="0 0 520 230">
+              <path class="beam b1" d="M150 0 L210 150 L250 150 Z"/>
+              <path class="beam b2" d="M370 0 L270 150 L310 150 Z"/>
+              <rect class="ln" x="150" y="40" width="220" height="80" rx="3"/>
+              <text x="260" y="88" text-anchor="middle" fill="#F6F1E7" font-family="Cormorant Garamond, Georgia, serif" font-size="26" font-weight="600" letter-spacing="3">FORUM</text>
+              <path class="ln" d="M110 150 H410"/>
+              <path class="ln" d="M246 150 V128 H274 V150"/>
+              <circle class="head speaker-h" cx="260" cy="116" r="8"/>
+              <g class="crowd">
+                <circle class="head" cx="70" cy="178" r="9"/><circle class="head" cx="110" cy="178" r="9"/><circle class="head" cx="150" cy="178" r="9"/><circle class="head" cx="190" cy="178" r="9"/><circle class="head" cx="230" cy="178" r="9"/><circle class="head" cx="270" cy="178" r="9"/><circle class="head" cx="310" cy="178" r="9"/><circle class="head" cx="350" cy="178" r="9"/><circle class="head" cx="390" cy="178" r="9"/><circle class="head" cx="430" cy="178" r="9"/><circle class="head" cx="470" cy="178" r="9"/>
+                <circle class="head" cx="50" cy="210" r="10"/><circle class="head" cx="92" cy="210" r="10"/><circle class="head" cx="134" cy="210" r="10"/><circle class="head" cx="176" cy="210" r="10"/><circle class="head" cx="218" cy="210" r="10"/><circle class="head" cx="260" cy="210" r="10"/><circle class="head" cx="302" cy="210" r="10"/><circle class="head" cx="344" cy="210" r="10"/><circle class="head" cx="386" cy="210" r="10"/><circle class="head" cx="428" cy="210" r="10"/><circle class="head" cx="470" cy="210" r="10"/>
+              </g>
+            </svg>
+          </div>
+          <div class="fbody">
+            <span class="soon"><i></i>Coming soon</span>
+            <span class="freq">Evento speciale · Conferenza</span>
+            <h3>OSM Business Forum</h3>
+            <p>La grande conferenza del Club: tanti imprenditori nella stessa sala, più relatori sul palco, contenuti, confronto e relazioni. Date e dettagli in arrivo.</p>
+            <div class="rows"><div><span>Tanti imprenditori, una sola sala</span></div><div><span>Più relatori sul palco</span></div><div><span>Date e programma in arrivo</span></div></div>
+          </div>
+        </article>
       </div>
 
       <div class="path">
@@ -803,6 +890,7 @@
           <button type="button" data-f="tutti" aria-pressed="true">Tutti</button>
           <button type="button" data-f="day" aria-pressed="false">Business Day</button>
           <button type="button" data-f="webinar" aria-pressed="false">Webinar</button>
+          <button type="button" data-f="workshop" aria-pressed="false">Workshop</button>
           <button type="button" data-f="show" aria-pressed="false">Business Show</button>
         </div>
       </div>
@@ -967,7 +1055,7 @@
 <script>
 /* =====================================================================
    CALENDARIO — per aggiornarlo modifica solo questa lista.
-   data: AAAA-MM-GG · formato: "day" (evento in presenza) | "webinar" | "show" (Business Show, cena) | "dinner"
+   data: AAAA-MM-GG · formato: "day" (evento in presenza) | "webinar" | "workshop" (evento pratico con speaker) | "show" (Business Show, cena) | "dinner"
    nome: come appare (es. "Business Monday") · tema: tema del mese
    titolo: il titolo dell'incontro (se vuoto compare "Tema in arrivo")
    dove: facoltativo, sostituisce luogo e orario standard (vedi DOVE più sotto)
@@ -976,19 +1064,18 @@
    Gli incontri passati spariscono da soli dal sito.
    ===================================================================== */
 var EVENTI = [
-  { data: '2026-11-27', formato: 'show',    nome: 'Business Show',      tema: 'Marketing',                titolo: 'La serata degli imprenditori del Club, in una villa storica alle porte di Bologna.', dove: 'Relais Villa Valfiore · San Lazzaro di Savena', pagina: 'business-show.html' },
-  { data: '2026-11-30', formato: 'webinar', nome: 'Webinar',            tema: 'Time Management e Delega', titolo: "Se ti fermi tu, si ferma l'azienda." },
   { data: '2026-12-09', formato: 'day',     nome: 'Business Wednesday', tema: 'Passaggio Generazionale',  titolo: 'I figli in azienda: ruoli veri o poltrone di cortesia.' },
   { data: '2026-12-14', formato: 'webinar', nome: 'Webinar',            tema: 'Passaggio Generazionale',  titolo: "Il passaggio generazionale non si improvvisa a settant'anni." },
   { data: '2027-01-11', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
   { data: '2027-01-19', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
-  { data: '2027-01-25', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
+  { data: '2027-01-20', formato: 'workshop', nome: 'Workshop',        tema: 'Marketing', titolo: 'Marketing plan 2027: la tua strategia di comunicazione e acquisizione clienti, con Michele Tampieri e Carlo Partipilo Papalia.', pagina: 'workshop-michele-tampieri.html' },
+  { data: '2027-01-25', formato: 'day',    nome: 'Business Monday', tema: '', titolo: '' },
   { data: '2027-02-01', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
-  { data: '2027-02-08', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
+  { data: '2027-02-05', formato: 'show',    nome: 'Business Show AI Edition', tema: 'Intelligenza Artificiale', titolo: "La serata degli imprenditori del Club dedicata all'intelligenza artificiale, con Andrea Turrini.", dove: 'Relais Villa Valfiore · San Lazzaro di Savena · dalle 18:00', pagina: 'business-show-ai.html' },
+  { data: '2027-02-08', formato: 'day',    nome: 'Business Monday', tema: '', titolo: '' },
   { data: '2027-02-11', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
   { data: '2027-02-22', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
   { data: '2027-03-01', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
-  { data: '2027-03-05', formato: 'show',    nome: 'Business Show',   tema: '', titolo: '', dove: 'Cena · Luogo e dettagli in arrivo' },
   { data: '2027-03-08', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
   { data: '2027-03-16', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
   { data: '2027-03-22', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
@@ -1025,9 +1112,9 @@ var EVENTI = [
    ===================================================================== */
 /* Più ruoli nella stessa riga: separarli con " · " (compaiono uno sotto l'altro) */
 var TEAM = [
-  { nome: 'Carlo Partipilo Papalia', ruolo: 'Fondatore OSM Business Club · Direttore Tecnico OSM Partner Bologna · Senior Consultant', foto: '',
+  { nome: 'Carlo Partipilo Papalia', ruolo: 'Fondatore OSM Business Club · Direttore Tecnico OSM Partner Bologna · Senior Consultant', foto: 'team-carlo-partipilo-papalia.jpg',
     descrizione: "Ha fondato OSM Business Club per dare agli imprenditori del territorio un luogo in cui confrontarsi e crescere insieme. Come Direttore Tecnico di OSM Partner Bologna guida il metodo con cui i consulenti affiancano le aziende e, da Senior Consultant, lavora ogni giorno al fianco dei titolari su organizzazione, persone e risultati." },
-  { nome: 'Carlo Gorgò',             ruolo: 'Direttore Vendite OSM Partner Bologna · Senior Consultant · HR e Finance Specialist', foto: '',
+  { nome: 'Carlo Gorgò',             ruolo: 'Direttore Vendite OSM Partner Bologna · Senior Consultant · HR e Finance Specialist', foto: 'team-carlo-gorgo.jpg',
     descrizione: "Dirige l'area vendite di OSM Partner Bologna e affianca gli imprenditori come Senior Consultant. Le sue specialità sono le risorse umane e la finanza: dalla selezione e gestione dei collaboratori alla lettura dei numeri che contano, aiuta i titolari a prendere decisioni su basi solide." },
   { nome: 'Silvia Gentilini',        ruolo: 'Senior Consultant', foto: '',
     descrizione: "Senior Consultant di OSM Partner Bologna, accompagna i titolari d'azienda nel mettere ordine in organizzazione, ruoli e processi, perché l'azienda funzioni al meglio anche quando l'imprenditore non c'è." },
@@ -1039,10 +1126,10 @@ var TEAM = [
     descrizione: "Affianca ristoratori e titolari di locali nella gestione quotidiana dell'attività: dal personale ai turni, dai margini al servizio. L'obiettivo è un ristorante organizzato, redditizio e meno dipendente dalla presenza costante del titolare." },
   { nome: 'Omar Livoni',             ruolo: 'Business Consultant', foto: '',
     descrizione: "Business Consultant di OSM Partner Bologna, affianca le piccole e medie imprese nell'analisi dell'organizzazione e nella scelta delle priorità, aiutando i titolari a passare dall'operatività di tutti i giorni a una guida più strategica dell'azienda." },
-  { nome: 'Lorenzo Gorgò',           ruolo: 'Logistica e Staff', foto: '',
-    descrizione: "Si occupa della logistica e dello staff del Club: organizza gli incontri, coordina il lavoro dietro le quinte e fa in modo che ogni evento, dall'accoglienza all'aperitivo, sia curato in ogni dettaglio." },
-  { nome: 'Gaia Realdini',           ruolo: 'Marketing', foto: '',
-    descrizione: "Cura il marketing del Club: comunicazione, social e campagne che fanno conoscere gli incontri agli imprenditori del territorio. Racconta cosa succede al Club, prima e dopo ogni evento." },
+  { nome: 'Lorenzo Gorgò',           ruolo: 'Operations Manager OSM Partner Bologna e OSM Business Club · Logistica e Staff', foto: 'team-lorenzo-gorgo.jpg',
+    descrizione: "Operations Manager di OSM Partner Bologna e di OSM Business Club, si occupa della logistica e dello staff del Club: organizza gli incontri, coordina il lavoro dietro le quinte e fa in modo che ogni evento, dall'accoglienza all'aperitivo, sia curato in ogni dettaglio." },
+  { nome: 'Gaia Realdini',           ruolo: 'Marketing · Business Consultant', foto: 'team-gaia-realdini.jpg',
+    descrizione: "Cura il marketing del Club: comunicazione, social e campagne che fanno conoscere gli incontri agli imprenditori del territorio. Racconta cosa succede al Club, prima e dopo ogni evento. Come Business Consultant affianca anche i titolari d'azienda nel loro percorso di crescita." },
   { nome: 'Greta Gjuzi',             ruolo: 'Business Consultant', foto: '',
     descrizione: "Business Consultant di OSM Partner Bologna, lavora con i titolari per trasformare gli obiettivi in un piano concreto: ruoli chiari, collaboratori responsabilizzati e numeri sotto controllo, perché la crescita dell'azienda non dipenda solo dall'imprenditore." }
 ];
@@ -1075,7 +1162,7 @@ var MESI = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Ag
 var MESI_BREVI = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
 var GIORNI = ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
 var GIORNI_LUNGHI = ['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
-var DOVE = { day: 'In sede · 16:30–18:30', webinar: 'Online · 18:30–19:30', dinner: 'Solo su invito personale', show: 'Cena · Dettagli in arrivo' };
+var DOVE = { day: 'In sede · 16:30–18:30', webinar: 'Online · 18:30–19:30', dinner: 'Solo su invito personale', show: 'Cena · Dettagli in arrivo', workshop: 'In sede · 14:30–18:30' };
 var APERTURA_GIORNI = 21;   // le iscrizioni a un incontro si aprono 3 settimane prima
 
 //@@CALENDARIO-INIZIO (vista a mesi: stesso codice nei siti di Bologna e Piacenza)
@@ -1116,7 +1203,7 @@ function renderRange() {
 function rigaIncontro(e, i) {
   var d = parseData(e.data), apri, chiudi = '</a>', azione;
   if (e.formato === 'dinner') { apri = '<div class="ag-row"'; chiudi = '</div>'; azione = '<span class="ag-go inv">Su invito</span>'; }
-  else if (e.formato === 'show' && e.pagina) { apri = '<a class="ag-row" href="' + esc(e.pagina) + '"'; azione = '<span class="ag-go">Scopri e iscriviti</span>'; }
+  else if ((e.formato === 'show' || e.formato === 'workshop') && e.pagina) { apri = '<a class="ag-row" href="' + esc(e.pagina) + '"'; azione = '<span class="ag-go">Scopri e iscriviti</span>'; }
   else if (e.formato === 'show') { apri = '<div class="ag-row"'; chiudi = '</div>'; azione = '<span class="ag-go inv">Dettagli in arrivo</span>'; }
   else if (iscrivibile(e)) { apri = '<a class="ag-row" href="#iscriviti" data-iscrivi="' + esc(e.data) + '"'; azione = '<span class="ag-go">Iscriviti</span>'; }
   else { apri = '<a class="ag-row soon" href="#iscriviti" data-avvisami="1"'; azione = '<span class="ag-go inv">Iscrizioni dal ' + dataBreve(dataApertura(e)) + '</span>'; }
