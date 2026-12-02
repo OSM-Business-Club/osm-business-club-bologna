@@ -211,8 +211,8 @@
   .scene .speaker-h { opacity: 1; animation: none; }
   .scene .crowd .head { animation-duration: 2.8s; }
   .scene .crowd .head:nth-child(odd) { animation-delay: .4s; } .scene .crowd .head:nth-child(3n) { animation-delay: 1.2s; } .scene .crowd .head:nth-child(5n) { animation-delay: 1.9s; }
-  .soon { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--navy); background: var(--ivory); padding: 8px 14px; position: relative; overflow: hidden; }
-  .soon i { width: 8px; height: 8px; border-radius: 50%; background: #E0565B; }
+  .fsoon { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--navy); background: var(--ivory); padding: 8px 14px; position: relative; overflow: hidden; }
+  .fsoon i { width: 8px; height: 8px; border-radius: 50%; background: #E0565B; }
   /* Workshop: imbuto che trasforma i contatti in clienti, quaderni e penna che scrive */
   .scene .drop circle { fill: #F6F1E7; animation: dropIn 3s ease-in infinite; transform-box: fill-box; }
   .scene .drop circle:nth-child(2) { animation-delay: .5s; } .scene .drop circle:nth-child(3) { animation-delay: 1s; }
@@ -846,7 +846,7 @@
             </svg>
           </div>
           <div class="fbody">
-            <span class="soon"><i></i>Coming soon</span>
+            <span class="fsoon"><i></i>Coming soon</span>
             <span class="freq">Evento speciale · Conferenza</span>
             <h3>OSM Business Forum</h3>
             <p>La grande conferenza del Club: tanti imprenditori nella stessa sala, più relatori sul palco, contenuti, confronto e relazioni. Date e dettagli in arrivo.</p>
@@ -1159,7 +1159,13 @@ var APERTURA_GIORNI = 21;   // le iscrizioni a un incontro si aprono 3 settimane
 function parseData(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
 function oggi() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function titoloDi(e) { return e.titolo || 'Tema in arrivo'; }
+/* Titolo mostrato: il tema dell'incontro all'inizio, poi il titolo (regola di Lorenzo, 2026-12-02).
+   Es. tema 'Delega' + titolo 'Il collaboratore…' → "Delega · Il collaboratore…" */
+function titoloDi(e) {
+  if (e.tema && e.titolo) return e.tema + ' · ' + e.titolo;
+  if (e.titolo) return e.titolo;
+  return e.tema ? e.tema + ' · Titolo in arrivo' : 'Tema in arrivo';
+}
 function luogoDi(e) { return e.dove || DOVE[e.formato]; }
 function etichetta(e) { var d = parseData(e.data); return GIORNI[d.getDay()] + ' ' + d.getDate() + ' ' + MESI[d.getMonth()].toLowerCase() + ' · ' + e.nome + ' · ' + titoloDi(e); }
 function dataApertura(e) { var d = parseData(e.data); d.setDate(d.getDate() - APERTURA_GIORNI); return d; }
