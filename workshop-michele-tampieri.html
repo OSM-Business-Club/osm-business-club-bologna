@@ -519,6 +519,26 @@
     footer .flogo { height: 104px; }
     footer .brandf { flex-direction: column; align-items: flex-start; gap: 20px; }
   }
+  /* =====================================================================
+     VERIFICA UNSLOP (2026-12-02): meno movimenti continui.
+     Restano il tema marketing, l'imbuto dell'apertura, il nastro, il grafico
+     di crescita dietro il programma e l'illustrazione della sala.
+     Le icone e il bersaglio si animano all'ingresso e poi si fermano.
+     ===================================================================== */
+  .hero .ring.r1, .hero .ring.r2 { animation: none; }
+  .invite .crest { animation: upIn .9s .4s both; }
+  .invite h1.lit { animation: upIn .9s .7s both; }
+  .speaker .portrait .arch { animation: none; }
+  .venue .photo img, .venue-wide img { animation: none; }
+  .ticket::after, .btn::after { display: none; }
+  .f .prezzo b { animation: none; }
+  .about .target .bull, .about .target .ring-p { animation: none; }
+  .about .target .ring-p { opacity: 0; }
+  .about .target .arrow { animation: arrowOnce 1.4s .6s cubic-bezier(.3, 1.3, .5, 1) both; }
+  @keyframes arrowOnce { from { transform: translate(120px, -120px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .ico-target .gf { animation-iteration-count: 2; }
+  .ico-mega .wave { animation: none; opacity: .9; }
+  .ico-chart .bar { animation-iteration-count: 1.5; animation-fill-mode: forwards; }
 </style>
 </head>
 <body>
@@ -755,7 +775,7 @@
           <p class="eyebrow">Per chi è</p>
           <h2>Un pomeriggio riservato a chi guida un'azienda.</h2>
         </div>
-        <p class="quote">«Non un evento a cui assistere, ma un tavolo a cui lavorare.»</p>
+        <p class="quote">«Si lavora sulla propria azienda, in un gruppo ristretto di titolari.»</p>
       </div>
       <div class="rules">
         <div><span class="tag">I partecipanti</span><h3>Titolari d'azienda</h3><p>Riservato agli imprenditori che desiderano avviare un percorso concreto sul marketing della propria azienda.</p></div>

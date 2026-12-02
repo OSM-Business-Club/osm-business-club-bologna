@@ -169,9 +169,8 @@
   .formats .lead { color: var(--on-navy); }
   .formats { position: relative; overflow: hidden; }
   .formats .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; pointer-events: none; }
-  .formats .orb.o1 { width: 520px; height: 520px; background: #24406E; top: -160px; right: -120px; animation: drift 18s ease-in-out infinite; }
-  .formats .orb.o2 { width: 420px; height: 420px; background: #1B3A63; bottom: 10%; left: -160px; animation: drift 22s 3s ease-in-out infinite reverse; }
-  @keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-60px, 50px); } }
+  .formats .orb.o1 { width: 520px; height: 520px; background: #24406E; top: -160px; right: -120px; }
+  .formats .orb.o2 { width: 420px; height: 420px; background: #1B3A63; bottom: 10%; left: -160px; }
   .formats .wrap { position: relative; }
   .fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
   .fcard { --mx: 50%; --my: 0%; position: relative; overflow: hidden; background: var(--navy-2); border: 1px solid rgba(246, 241, 231, .14); display: flex; flex-direction: column; }
@@ -213,9 +212,7 @@
   .scene .crowd .head { animation-duration: 2.8s; }
   .scene .crowd .head:nth-child(odd) { animation-delay: .4s; } .scene .crowd .head:nth-child(3n) { animation-delay: 1.2s; } .scene .crowd .head:nth-child(5n) { animation-delay: 1.9s; }
   .soon { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--navy); background: var(--ivory); padding: 8px 14px; position: relative; overflow: hidden; }
-  .soon i { width: 8px; height: 8px; border-radius: 50%; background: #E0565B; animation: livePulse 1.4s ease-in-out infinite; }
-  .soon::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .8), transparent); transform: skewX(-20deg); animation: soonSweep 3.5s ease-in-out infinite; }
-  @keyframes soonSweep { 0% { left: -60%; } 50%, 100% { left: 140%; } }
+  .soon i { width: 8px; height: 8px; border-radius: 50%; background: #E0565B; }
   /* Workshop: imbuto che trasforma i contatti in clienti, quaderni e penna che scrive */
   .scene .drop circle { fill: #F6F1E7; animation: dropIn 3s ease-in infinite; transform-box: fill-box; }
   .scene .drop circle:nth-child(2) { animation-delay: .5s; } .scene .drop circle:nth-child(3) { animation-delay: 1s; }
@@ -456,9 +453,7 @@
   .hero .lead { animation: upIn .9s .45s both; }
   .hero .ctas { animation: upIn .9s .65s both; }
   .hero-logo { animation: logoIn 1.2s .4s both; }
-  .hero-logo img { animation: float 6s 1.6s ease-in-out infinite; }
-  .hero .ring.r1 { animation: breathe 9s ease-in-out infinite; }
-  .hero .ring.r2 { animation: breathe 7s 1.5s ease-in-out infinite; }
+  /* (2026-12-02, verifica Unslop) il logo entra una volta e si ferma; gli anelli restano fermi */
   .next { animation: upIn .9s .8s both; }
   /* elementi che compaiono mentre scorri */
   .rv { opacity: 0; transform: translateY(34px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
@@ -473,16 +468,11 @@
   /* schede che si sollevano al passaggio del mouse */
   .card, .fcard, .tcard, .mgrid div { transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s, opacity .8s cubic-bezier(.2, .7, .2, 1); }
   .card:hover, .fcard:hover, .tcard:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(14, 31, 58, .14); }
-  .fcard:hover { box-shadow: 0 26px 50px rgba(0, 0, 0, .3); }
+  .fcard:hover { box-shadow: 0 20px 40px rgba(14, 31, 58, .16); }
   .theme .n { transition: color .3s, transform .3s; }
   .theme:hover .n { color: var(--navy); transform: translateX(4px); }
   .btn { position: relative; overflow: hidden; }
-  .btn::after { content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent); transform: skewX(-20deg); transition: left .6s; pointer-events: none; }
-  .btn:hover::after { left: 140%; }
-  /* evento speciale: riflesso che passa */
   .special a.band { position: relative; overflow: hidden; }
-  .special a.band::before { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; left: -40%; background: linear-gradient(100deg, transparent, rgba(246, 241, 231, .12), transparent); transform: skewX(-20deg); animation: sweep 5s 2s ease-in-out infinite; pointer-events: none; }
-  @keyframes sweep { 0% { left: -40%; } 40%, 100% { left: 130%; } }
   /* team: le iniziali con un riflesso al passaggio */
   .tphoto .ini { transition: transform .5s cubic-bezier(.2, .7, .2, 1), letter-spacing .5s; }
   .tcard:hover .tphoto .ini { transform: scale(1.12); letter-spacing: .08em; }
@@ -682,8 +672,8 @@
   <section class="whatis">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Che cosa è</p>
-        <h2>Un ecosistema permanente di relazione tra imprenditori.</h2>
+        <p class="eyebrow">Cos'è</p>
+        <h2>Un luogo in cui i titolari si incontrano, si confrontano e costruiscono relazioni reali.</h2>
       </div>
       <div class="isnot">
         <div class="card dark">
@@ -730,7 +720,7 @@
     <span class="orb o2" aria-hidden="true"></span>
     <div class="wrap">
       <p class="eyebrow">I formati</p>
-      <h2>Sei modi di vivere il Club.</h2>
+      <h2>Sei modi per partecipare al Club.</h2>
       <p class="lead">Ogni incontro ha uno scopo diverso: dalla formazione in sala al confronto riservato a pochi.</p>
       <div class="fgrid">
         <article class="fcard">
@@ -905,7 +895,7 @@
       <h2>Persone che vivono i tuoi stessi problemi.</h2>
       <div class="mgrid">
         <div><span class="tag">Imprenditori</span><h3>Titolari del territorio</h3><p>Aziende bolognesi con persone e processi da gestire: il confronto nasce tra chi prende ogni giorno le stesse decisioni.</p></div>
-        <div><span class="tag">Speaker</span><h3>Esperienza sul campo</h3><p>Chi sale sul palco non deve dimostrare quanto sa: deve farti vedere qualcosa che prima non vedevi.</p></div>
+        <div><span class="tag">Speaker</span><h3>Esperienza sul campo</h3><p>Chi sale sul palco porta casi reali e strumenti da usare subito in azienda.</p></div>
         <div><span class="tag">Consulenti</span><h3>OSM Partner Bologna</h3><p>Consulenti che affiancano ogni giorno le aziende su persone, organizzazione, numeri e vendite. Al Club ascoltano prima di proporre.</p></div>
       </div>
     </div>
@@ -1120,17 +1110,17 @@ var TEAM = [
     descrizione: "Senior Consultant di OSM Partner Bologna, accompagna i titolari d'azienda nel mettere ordine in organizzazione, ruoli e processi, perché l'azienda funzioni al meglio anche quando l'imprenditore non c'è." },
   { nome: 'Francesco Rea',           ruolo: 'Beauty Consultant', foto: '',
     descrizione: "Consulente per il mondo beauty: centri estetici, saloni e attività del benessere. Affianca i titolari nella gestione del team, nell'organizzazione del lavoro e nella crescita del centro, perché la passione per il proprio mestiere diventi anche un'impresa solida." },
-  { nome: 'Maria Sofia Pascucci',    ruolo: 'Restaurant Consultant', foto: '',
+  { nome: 'Maria Sofia Pascucci',    ruolo: 'Restaurant Consultant', foto: 'team-maria-sofia-pascucci.jpg',
     descrizione: "Consulente per la ristorazione: lavora con i titolari di ristoranti e locali sull'organizzazione di sala e cucina, sul controllo dei costi e sulla gestione del personale, per un locale che funzioni a pieno ritmo." },
-  { nome: 'Anna Maria Fedozzi',      ruolo: 'Restaurant Consultant', foto: '',
+  { nome: 'Anna Maria Fedozzi',      ruolo: 'Restaurant Consultant', foto: 'team-anna-maria-fedozzi.jpg',
     descrizione: "Affianca ristoratori e titolari di locali nella gestione quotidiana dell'attività: dal personale ai turni, dai margini al servizio. L'obiettivo è un ristorante organizzato, redditizio e meno dipendente dalla presenza costante del titolare." },
-  { nome: 'Omar Livoni',             ruolo: 'Business Consultant', foto: '',
+  { nome: 'Omar Livoni',             ruolo: 'Business Consultant', foto: 'team-omar-livoni.jpg',
     descrizione: "Business Consultant di OSM Partner Bologna, affianca le piccole e medie imprese nell'analisi dell'organizzazione e nella scelta delle priorità, aiutando i titolari a passare dall'operatività di tutti i giorni a una guida più strategica dell'azienda." },
   { nome: 'Lorenzo Gorgò',           ruolo: 'Operations Manager OSM Partner Bologna e OSM Business Club · Logistica e Staff', foto: 'team-lorenzo-gorgo.jpg',
     descrizione: "Operations Manager di OSM Partner Bologna e di OSM Business Club, si occupa della logistica e dello staff del Club: organizza gli incontri, coordina il lavoro dietro le quinte e fa in modo che ogni evento, dall'accoglienza all'aperitivo, sia curato in ogni dettaglio." },
   { nome: 'Gaia Realdini',           ruolo: 'Marketing · Business Consultant', foto: 'team-gaia-realdini.jpg',
     descrizione: "Cura il marketing del Club: comunicazione, social e campagne che fanno conoscere gli incontri agli imprenditori del territorio. Racconta cosa succede al Club, prima e dopo ogni evento. Come Business Consultant affianca anche i titolari d'azienda nel loro percorso di crescita." },
-  { nome: 'Greta Gjuzi',             ruolo: 'Business Consultant', foto: '',
+  { nome: 'Greta Gjuzi',             ruolo: 'Business Consultant', foto: 'team-greta-gjuzi.jpg',
     descrizione: "Business Consultant di OSM Partner Bologna, lavora con i titolari per trasformare gli obiettivi in un piano concreto: ruoli chiari, collaboratori responsabilizzati e numeri sotto controllo, perché la crescita dell'azienda non dipenda solo dall'imprenditore." }
 ];
 

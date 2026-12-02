@@ -577,6 +577,32 @@
     footer .flogo { height: 104px; }
     footer .brandf { flex-direction: column; align-items: flex-start; gap: 20px; }
   }
+  /* =====================================================================
+     VERIFICA UNSLOP (2026-12-02): meno movimenti continui e niente aloni.
+     Restano il tema AI, la rete neurale dell'apertura, il nastro, la griglia,
+     la pioggia di caratteri (più leggera) e la "AI" gigante dello speaker.
+     ===================================================================== */
+  .invite .crest { animation: upIn .9s .4s both; }
+  .invite h1.lit { animation: upIn .9s .7s both; }
+  .invite h1 em { animation: none; background: none; color: var(--cyan); -webkit-text-fill-color: var(--cyan); }
+  .invite-in .corner { filter: none; }
+  .count b { text-shadow: none; }
+  .speaker .eyebrow::before, .program .eyebrow::before, .join .eyebrow::before { box-shadow: none; }
+  .hero .ring::after { box-shadow: none; }
+  .speaker canvas.rain { opacity: .18; }
+  .holo .orb:not(.o2) { display: none; }
+  .holo .orb::after { box-shadow: none; }
+  .holo .face { box-shadow: 0 0 0 8px rgba(111, 211, 255, .06); }
+  .holo .face::after { display: none; }
+  .holo .tag { animation: none; }
+  .timeline li::before { box-shadow: none; }
+  .venue .photo img, .venue-wide img { animation: none; }
+  .hud { animation: none; filter: none; }
+  .scanline, .ping { display: none; }
+  .hud-tag i, .map-bar span i { animation: none; }
+  .vlist li::before { box-shadow: none; }
+  .ticket::after, .btn::after { display: none; }
+  .f .prezzo b { animation: none; }
 </style>
 </head>
 <body>
@@ -660,12 +686,12 @@
     <div class="wrap">
       <div>
         <p class="eyebrow">La serata</p>
-        <p class="quote">«Le decisioni migliori nascono spesso fuori dall'ufficio, dal confronto con chi vive le stesse sfide.»</p>
+        <p class="quote">«Le decisioni migliori nascono spesso fuori dall'ufficio, parlando con chi ha gli stessi problemi.»</p>
       </div>
       <div class="body">
         <p>Il <strong>Business Show</strong> è l'appuntamento più importante di <strong>OSM Business Club Bologna</strong>: una serata riservata ai titolari d'azienda del territorio, pensata per chi guida un'organizzazione e vuole guardarla da una prospettiva diversa.</p>
         <p>Questa edizione è dedicata all'<strong>intelligenza artificiale</strong>, spiegata in modo semplice: quali attività della tua azienda si possono già automatizzare, quali processi diventano più veloci, come usare l'AI in modo sicuro e conforme alle nuove regole europee. A tavola, il confronto tra imprenditori che si fanno le stesse domande.</p>
-        <p>Una villa storica alle porte di Bologna, pochi posti, nessun pitch commerciale. Solo valore, relazioni e la cena di chi fa impresa a Bologna.</p>
+        <p>Una villa storica alle porte di Bologna, pochi posti, nessun pitch commerciale. Si cena tra imprenditori e si parla di come usare l'intelligenza artificiale in azienda.</p>
         <p class="sign">Ti aspettiamo.</p>
       </div>
     </div>
@@ -712,7 +738,7 @@
       <div class="pgrid">
         <div class="pillar"><div class="num">01</div><h3>L'AI, in concreto</h3><p>Esempi reali di attività e processi che un'azienda può già affidare all'intelligenza artificiale.</p></div>
         <div class="pillar"><div class="num">02</div><h3>Relazioni vere</h3><p>Imprenditori, professionisti e consulenti del territorio riuniti in un contesto riservato, dove il confronto nasce in modo naturale.</p></div>
-        <div class="pillar"><div class="num">03</div><h3>Una cornice esclusiva</h3><p>La cena al Relais Villa Valfiore, una villa storica nel verde di un parco secolare, appena fuori Bologna.</p></div>
+        <div class="pillar"><div class="num">03</div><h3>Una villa storica, appena fuori Bologna</h3><p>La cena al Relais Villa Valfiore, nel verde di un parco secolare a San Lazzaro di Savena.</p></div>
       </div>
     </div>
   </section>
@@ -817,7 +843,7 @@
           <p class="eyebrow">Per chi è</p>
           <h2>Una serata riservata a chi guida un'azienda.</h2>
         </div>
-        <p class="quote">«Non un evento a cui assistere, ma un tavolo a cui sedersi.»</p>
+        <p class="quote">«Pochi posti, una sola tavolata di imprenditori.»</p>
       </div>
       <div class="rules">
         <div><span class="tag">Gli ospiti</span><h3>Titolari d'azienda</h3><p>Imprenditori, soci e amministratori di aziende del territorio con persone e organizzazione da guidare.</p></div>
