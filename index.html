@@ -822,7 +822,7 @@
           <div class="fbody">
             <span class="freq">Evento speciale · Pratico</span>
             <h3>Workshop</h3>
-            <p>Pomeriggi di lavoro pratico con speaker di livello: si parte da un metodo concreto e lo si applica subito alla propria azienda, con pochi posti per lavorare bene.</p>
+            <p>Pomeriggi o giornate intere di lavoro pratico con speaker di livello: si parte da un metodo concreto e lo si applica subito alla propria azienda, con pochi posti per lavorare bene.</p>
             <div class="rows"><div><span>Prossimo: mercoledì 20 gennaio 2027</span><span>14:30 – 18:30</span></div><div><span>Marketing plan 2027 · con Michele Tampieri e Carlo Partipilo Papalia</span></div></div>
             <a class="btn btn-light wbtn" href="workshop-michele-tampieri.html">Scopri il Workshop</a>
           </div>
@@ -1049,7 +1049,10 @@
    nome: come appare (es. "Business Monday") · tema: tema del mese
    titolo: il titolo dell'incontro (se vuoto compare "Tema in arrivo")
    dove: facoltativo, sostituisce luogo e orario standard (vedi DOVE più sotto)
-   pagina: facoltativo, solo per il Business Show con pagina dedicata (es. 'business-show.html')
+   pagina: facoltativo, per Business Show e Workshop con pagina dedicata (es. 'business-show.html')
+   luogo: 'da-definire' per i Workshop senza location decisa: la mail di conferma lo dice invece di indicare la sede (2026-12-09)
+   Workshop senza pagina: ci si iscrive dal modulo della home, come per Business Monday e webinar.
+   Solo gli eventi di Bologna: i Workshop di Rimini e Reggio Emilia non vanno qui, e al sito di Piacenza non si aggiunge nulla.
    Iscrizioni: dal 2026-12-05 aperte da subito a tutti gli incontri in calendario (APERTURA_GIORNI = 0; con 21 tornano a 3 settimane prima).
    Gli incontri passati spariscono da soli dal sito.
    ===================================================================== */
@@ -1060,11 +1063,13 @@ var EVENTI = [
   { data: '2027-01-19', formato: 'webinar', nome: 'Webinar',         tema: 'Espansione', titolo: "Nuovi clienti, nuovi prodotti o nuove zone: come scegliere dove crescere." },
   { data: '2027-01-20', formato: 'workshop', nome: 'Workshop',        tema: 'Marketing', titolo: 'Marketing plan 2027: la tua strategia di comunicazione e acquisizione clienti, con Michele Tampieri e Carlo Partipilo Papalia.', pagina: 'workshop-michele-tampieri.html' },
   { data: '2027-01-25', formato: 'day',    nome: 'Business Monday', tema: 'HR', titolo: "Le persone giuste al posto giusto: come si costruisce una squadra." },
+  { data: '2027-01-27', formato: 'workshop', nome: 'Workshop AI Edition', tema: 'Intelligenza Artificiale', titolo: 'Workshop pratico per imprenditori, con Alessandro Stefano.', dove: 'Bologna · Location da definire · Orari in arrivo', luogo: 'da-definire' },
   { data: '2027-02-01', formato: 'webinar', nome: 'Webinar',         tema: 'HR', titolo: "I primi 90 giorni di un nuovo collaboratore." },
   { data: '2027-02-05', formato: 'show',    nome: 'Business Show AI Edition', tema: 'Intelligenza Artificiale', titolo: "La serata degli imprenditori del Club dedicata all'intelligenza artificiale, con Andrea Turrini.", dove: 'Relais Villa Valfiore · San Lazzaro di Savena · dalle 18:00', pagina: 'business-show-ai.html' },
   { data: '2027-02-08', formato: 'day',    nome: 'Business Monday', tema: 'Analisi Finanziaria', titolo: "Leggere il bilancio da imprenditore, non da commercialista." },
   { data: '2027-02-11', formato: 'webinar', nome: 'Webinar',         tema: 'Analisi Finanziaria', titolo: "Fatturato, utile e cassa non sono la stessa cosa." },
   { data: '2027-02-22', formato: 'day',     nome: 'Business Monday', tema: 'Time Management', titolo: "Meno urgenze, più priorità: la settimana del titolare." },
+  { data: '2027-02-24', formato: 'workshop', nome: 'Workshop Gestione Finanziaria Edition', tema: 'Gestione Finanziaria', titolo: 'Workshop pratico per imprenditori, con Alessandro Bergamini.', dove: 'Bologna · Location da definire · Orari in arrivo', luogo: 'da-definire' },
   { data: '2027-03-01', formato: 'webinar', nome: 'Webinar',         tema: 'Time Management', titolo: "Saper dire di no: lo strumento più sottovalutato." },
   { data: '2027-03-08', formato: 'day',     nome: 'Business Monday', tema: 'Investimenti', titolo: "Dall'utile al patrimonio: cosa fare con quello che l'azienda guadagna." },
   { data: '2027-03-16', formato: 'webinar', nome: 'Webinar',         tema: 'Investimenti', titolo: "Conti deposito, titoli di Stato, ETF: orientarsi prima di scegliere." },
@@ -1076,12 +1081,14 @@ var EVENTI = [
   { data: '2027-04-26', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
   { data: '2027-05-03', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
   { data: '2027-05-10', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
+  { data: '2027-05-13', formato: 'workshop', nome: 'Workshop AI Edition', tema: 'Intelligenza Artificiale', titolo: 'Workshop pratico per imprenditori, con Alessandro Stefano.', dove: 'Bologna · Location da definire · Orari in arrivo', luogo: 'da-definire' },
   { data: '2027-05-14', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
   { data: '2027-05-24', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
   { data: '2027-05-31', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
   { data: '2027-06-07', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
   { data: '2027-06-14', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
   { data: '2027-06-28', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
+  { data: '2027-06-29', formato: 'workshop', nome: 'Workshop Gestione Finanziaria Edition', tema: 'Gestione Finanziaria', titolo: 'Workshop pratico per imprenditori, con Alessandro Bergamini.', dove: 'Bologna · Location da definire · Orari in arrivo', luogo: 'da-definire' },
   { data: '2027-07-05', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
   { data: '2027-07-12', formato: 'day',     nome: 'Business Monday', tema: '', titolo: '' },
   { data: '2027-07-16', formato: 'webinar', nome: 'Webinar',         tema: '', titolo: '' },
@@ -1169,7 +1176,7 @@ function titoloDi(e) {
 function luogoDi(e) { return e.dove || DOVE[e.formato]; }
 function etichetta(e) { var d = parseData(e.data); return GIORNI[d.getDay()] + ' ' + d.getDate() + ' ' + MESI[d.getMonth()].toLowerCase() + ' · ' + e.nome + ' · ' + titoloDi(e); }
 function dataApertura(e) { var d = parseData(e.data); d.setDate(d.getDate() - APERTURA_GIORNI); return d; }
-function iscrivibile(e) { return (e.formato === 'day' || e.formato === 'webinar') && (!APERTURA_GIORNI || dataApertura(e) <= oggi()); }
+function iscrivibile(e) { return (e.formato === 'day' || e.formato === 'webinar' || (e.formato === 'workshop' && !e.pagina)) && (!APERTURA_GIORNI || dataApertura(e) <= oggi()); }
 function dataBreve(d) { return d.getDate() + ' ' + MESI_BREVI[d.getMonth()].toLowerCase(); }
 function chiaveMese(d) { return d.getFullYear() + '-' + d.getMonth(); }
 
@@ -1256,9 +1263,10 @@ function renderNext() {
   el.innerHTML = '<div class="when"><span class="lbl">Prossimo incontro</span>' +
     '<span class="d">' + dataBreve(d) + '</span>' +
     '<span class="wd">' + GIORNI_LUNGHI[d.getDay()] + '</span></div>' +
-    '<div class="what"><div class="kind">' + esc(n.nome) + ' · ' + esc(luogoDi(n)) + (aperto ? '' : ' · Iscrizioni dal ' + dataBreve(dataApertura(n))) + '</div>' +
+    '<div class="what"><div class="kind">' + esc(n.nome) + ' · ' + esc(luogoDi(n)) + (aperto || n.pagina ? '' : ' · Iscrizioni dal ' + dataBreve(dataApertura(n))) + '</div>' +
     '<div class="ttl">' + esc(titoloDi(n)) + '</div></div>' +
-    (aperto ? '<a class="btn btn-dark" href="#iscriviti" data-iscrivi="' + esc(n.data) + '">Riserva il tuo posto</a>'
+    (n.pagina ? '<a class="btn btn-dark" href="' + esc(n.pagina) + '">Scopri e iscriviti</a>'
+     : aperto ? '<a class="btn btn-dark" href="#iscriviti" data-iscrivi="' + esc(n.data) + '">Riserva il tuo posto</a>'
             : '<a class="btn btn-dark" href="#iscriviti" data-avvisami="1">Avvisami</a>');
 }
 
@@ -1318,6 +1326,7 @@ function datiPerConferma(dati, selEvento) {
     out.evTitolo = titoloDi(e);
     out.evFormato = e.formato;
     out.evDove = luogoDi(e);
+    if (e.luogo) out.evLuogo = e.luogo;
     out.evData = GIORNI_LUNGHI[d.getDay()] + ' ' + d.getDate() + ' ' + MESI[d.getMonth()].toLowerCase() + ' ' + d.getFullYear();
     out.evDataBreve = d.getDate() + ' ' + MESI[d.getMonth()].toLowerCase();
   }
