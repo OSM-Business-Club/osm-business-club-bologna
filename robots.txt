@@ -20,4 +20,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://osmbusinessclubbologna.it/sitemap.xml
+Sitemap: https://www.osmbusinessclubbologna.it/sitemap.xml
