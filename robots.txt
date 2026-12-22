@@ -1,0 +1,23 @@
+# OSM Business Club Bologna — il sito è aperto a tutti i motori di ricerca e agli assistenti AI
+User-agent: *
+Allow: /
+
+# Motori AI (ChatGPT, Claude, Perplexity, Gemini, Copilot): accesso esplicito per farsi citare
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://osmbusinessclubbologna.it/sitemap.xml

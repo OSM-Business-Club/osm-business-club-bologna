@@ -5,18 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Business Show AI Edition · OSM Business Club Bologna</title>
 <meta name="description" content="Business Show AI Edition di OSM Business Club Bologna: venerdì 5 febbraio 2027, dalle 18:00, al Relais Villa Valfiore, San Lazzaro di Savena. L'intelligenza artificiale spiegata agli imprenditori, con Andrea Turrini.">
-<link rel="canonical" href="https://osm-business-club.github.io/osm-business-club-bologna/business-show-ai.html">
+<link rel="canonical" href="https://osmbusinessclubbologna.it/business-show-ai.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="OSM Business Club Bologna">
 <meta property="og:title" content="Business Show AI Edition · 5 febbraio 2027">
 <meta property="og:description" content="L'intelligenza artificiale spiegata agli imprenditori, con Andrea Turrini. Relais Villa Valfiore, San Lazzaro di Savena (BO), dalle 18:00.">
-<meta property="og:url" content="https://osm-business-club.github.io/osm-business-club-bologna/business-show-ai.html">
-<meta property="og:image" content="https://osm-business-club.github.io/osm-business-club-bologna/anteprima-condivisione.png">
+<meta property="og:url" content="https://osmbusinessclubbologna.it/business-show-ai.html">
+<meta property="og:image" content="https://osmbusinessclubbologna.it/anteprima-condivisione.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1F3A">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Business Show AI Edition · OSM Business Club Bologna",
+  "description": "La serata degli imprenditori del Club dedicata all'intelligenza artificiale in azienda, con Andrea Turrini. Cena al Relais Villa Valfiore, San Lazzaro di Savena (BO).",
+  "startDate": "2027-02-05T18:00:00+01:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "inLanguage": "it-IT",
+  "url": "https://osmbusinessclubbologna.it/business-show-ai.html",
+  "image": "https://osmbusinessclubbologna.it/anteprima-condivisione.png",
+  "location": { "@type": "Place", "name": "Relais Villa Valfiore", "address": { "@type": "PostalAddress", "streetAddress": "Via Imelda Lambertini 20", "postalCode": "40068", "addressLocality": "San Lazzaro di Savena", "addressRegion": "BO", "addressCountry": "IT" } },
+  "performer": { "@type": "Person", "name": "Andrea Turrini" },
+  "organizer": { "@type": "Organization", "name": "OSM Business Club Bologna", "url": "https://osmbusinessclubbologna.it/" },
+  "offers": { "@type": "Offer", "price": "55.00", "priceCurrency": "EUR", "availability": "https://schema.org/LimitedAvailability", "url": "https://osmbusinessclubbologna.it/business-show-ai.html", "validFrom": "2026-12-01" }
+}
+</script>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -603,6 +621,111 @@
   .vlist li::before { box-shadow: none; }
   .ticket::after, .btn::after { display: none; }
   .f .prezzo b { animation: none; }
+  /* Orbit rings (fix Unslop 2026-12-02 non ancora applicato) */
+  .hero .ring.r1, .hero .ring.r2 { animation: none; }
+
+  /* ===== RIFINITURA IMPECCABLE 2026-12-22 ===== */
+
+  /* 1 · Selezione del testo */
+  ::selection { background: var(--navy); color: var(--ivory); }
+
+  /* 2 · Rendering tipografico */
+  body { text-rendering: optimizeLegibility; }
+
+  /* 3 · Scrollbar */
+  html { scrollbar-width: thin; scrollbar-color: var(--navy) transparent; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--cyan); }
+
+  /* 4 · Caret */
+  .f input, .f select, .f textarea { caret-color: var(--navy); }
+
+  /* 5 · Focus visibile (sfondo chiaro) */
+  .btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+  nav.menu a:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+  .burger:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  details summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+  dialog button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+  /* 6 · Focus su sfondi scuri */
+  .hero .btn:focus-visible,
+  .join .btn:focus-visible,
+  .speaker .btn:focus-visible,
+  .program .btn:focus-visible { outline-color: var(--ivory); }
+
+  /* ===== RIFINITURA IMPECCABLE 2 — 2026-12-22 ===== */
+
+  /* V1 · Gerarchia: "La serata" — quote più grande e asimmetria editoriale */
+  .about .quote { font-size: clamp(42px, 5.2vw, 64px); letter-spacing: -.02em; }
+  .about .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); gap: 72px; }
+  /* Filo azzurro sotto la citazione, richiama l'accento AI */
+  .about .quote::after { content: ""; display: block; width: 72px; height: 2px; background: var(--cyan); margin-top: 20px; }
+
+  /* V2 · Ritmo verticale: spaziatura intenzionalmente variata */
+  .about    { padding-top: 96px; padding-bottom: 80px; }
+  .contacts { padding-top: 80px; padding-bottom: 112px; }
+
+  /* V3 · "Per chi è": sfondo avorio-2, sezione visivamente distinta dalle bianche */
+  .guests { background: var(--ivory-2); }
+
+  /* V4 · Timeline: orario con hairline di separazione dal corpo del testo */
+  .timeline .act {
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(246, 241, 231, .2);
+    margin-bottom: 14px;
+  }
+
+  /* V5 · Identità locale — colli bolognesi come watermark nella sezione "La serata" */
+  .about { position: relative; overflow: hidden; }
+  .about .wrap { position: relative; z-index: 1; }
+  .about::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 96px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 V78 C120 60 220 40 360 52 C470 62 540 86 660 80 C800 72 860 34 1000 30 C1130 26 1220 58 1320 64 C1380 68 1420 60 1440 56 V120 Z' fill='%230E1F3A' opacity='.55'/%3E%3Cpath d='M0 120 V96 C160 84 300 70 440 82 C560 92 640 104 780 98 C920 92 1040 74 1180 80 C1300 86 1380 96 1440 92 V120 Z' fill='%230E1F3A'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center bottom;
+    opacity: .07;
+    pointer-events: none;
+  }
+  .about { padding-bottom: 150px; }   /* il testo non tocca le colline */
+
+  /* V6 · Contatti: voci più ariose, dimensione tipografica più grande */
+  .clist li { padding: 26px 0; }
+  .clist a, .clist span { font-size: 30px; }
+
+  /* V7 · Mobile stretto (360–430 px): leggibilità e proporzioni */
+  @media (max-width: 430px) {
+    .count b     { font-size: 26px; }
+    .count span  { font-size: 9px; letter-spacing: .1em; }
+    .ticket      { padding: 20px; }
+    .ticket b    { font-size: 22px; }
+    .f .ftitle   { font-size: 26px; }
+    .f .prezzo b { font-size: 26px; }
+    .timeline    { gap: 32px; }
+    .rules div   { padding-top: 20px; }
+    .vlist li    { padding: 14px 0; }
+    .join .wrap  { gap: 32px; }
+    .holo .tag   { font-size: 9.5px; padding: 4px 7px; }
+  }
+
+  /* CURSORE PERSONALIZZATO 2026-12-22 */
+  @media (hover: hover) and (pointer: fine) {
+    :root {
+      --cur-def: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='%23F6F1E7' stroke-width='3.2'/%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='%230E1F3A' stroke-width='1.4'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%230E1F3A' stroke='%23F6F1E7' stroke-width='1.5'/%3E%3C/svg%3E") 12 12, auto;
+      --cur-ptr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13.5' fill='none' stroke='%23F6F1E7' stroke-width='3.2'/%3E%3Ccircle cx='16' cy='16' r='13.5' fill='none' stroke='%232A9FD6' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%230E1F3A' stroke='%23F6F1E7' stroke-width='1.5'/%3E%3C/svg%3E") 16 16, pointer;
+    }
+    html { cursor: var(--cur-def); }
+    a, button, [role="button"], summary, label, select, .btn,
+    .creds li, .rules div, .vlist a, nav.menu a, .burger,
+    .map, .pillar, .holo .tag { cursor: var(--cur-ptr); }
+    input, textarea { cursor: text; }
+    input[type="checkbox"], input[type="radio"],
+    input[type="submit"], input[type="button"], input[type="reset"] { cursor: var(--cur-ptr); }
+  }
 </style>
 </head>
 <body>
@@ -763,7 +886,7 @@
     <div class="wrap split">
       <div class="photo">
         <!-- FOTO DELLA LOCATION: "business-show-villa-valfiore.jpg" accanto a questo file. Se manca, si vede l'illustrazione. -->
-        <img src="business-show-villa-valfiore.jpg" alt="Il Relais Villa Valfiore illuminato di sera, con il parco" onerror="this.remove(); document.getElementById('venue-art').hidden = false;">
+        <img src="business-show-villa-valfiore.jpg" alt="Il Relais Villa Valfiore illuminato di sera, con il parco" loading="lazy" onerror="this.remove(); document.getElementById('venue-art').hidden = false;">
         <div class="art" id="venue-art" hidden aria-hidden="true">
           <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
             <defs>
@@ -943,7 +1066,7 @@
 <footer>
   <div class="wrap">
     <div class="brandf">
-      <img class="flogo" src="logo-bianco.png" alt="OSM Business Club Bologna" onerror="this.remove(); document.querySelector('.fwm').hidden = false;">
+      <img class="flogo" src="logo-bianco.png" alt="OSM Business Club Bologna" loading="lazy" onerror="this.remove(); document.querySelector('.fwm').hidden = false;">
       <span class="wordmark fwm" hidden><b>OSM Business Club</b><span>Bologna</span></span>
       <div class="who-f"><strong>Un'iniziativa di OSM Partner Bologna</strong><span>Via Persicetana Vecchia 24, 40132 Bologna</span></div>
     </div>
