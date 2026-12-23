@@ -595,6 +595,7 @@
   /* V1 · Gerarchia: "Il workshop" — quote più grande e asimmetria editoriale */
   .about .quote { font-size: clamp(42px, 5.2vw, 64px); letter-spacing: -.02em; }
   .about .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); gap: 72px; }
+  @media (max-width: 1080px) { .about .wrap { grid-template-columns: 1fr; gap: 40px; } }   /* 2026-12-23: su tablet e telefono una colonna sola (prima restavano due colonne strette) */
 
   /* V2 · Ritmo verticale: spaziatura intenzionalmente variata */
   .about    { padding-top: 96px; padding-bottom: 72px; }
@@ -674,6 +675,7 @@
       <a href="#speaker">Gli speaker</a>
       <a href="#programma">Programma</a>
       <a href="#location">Dove</a>
+      <a class="back" href="workshop.html">Tutti i workshop</a>
       <a class="back" href="index.html">Il Club</a>
       <a class="btn btn-dark" href="#iscriviti">Riserva il tuo posto</a>
     </nav>
@@ -986,6 +988,7 @@
         <li><small>Telefono</small><a href="tel:+393313205200">331 320 5200</a></li>
         <li><small>Email</small><a href="mailto:info@osmbusinessclubbologna.it">info@osmbusinessclubbologna.it</a></li>
         <li><small>Social</small><span><a href="https://www.instagram.com/osmbusinessclub/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/osmbusinessclub" target="_blank" rel="noopener">Facebook</a></span></li>
+        <li><small>Altri workshop</small><a href="workshop.html">Tutti i workshop del Club</a></li>
         <li><small>Il Club</small><a href="index.html">Scopri OSM Business Club Bologna</a></li>
       </ul>
     </div>
