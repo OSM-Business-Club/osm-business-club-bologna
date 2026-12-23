@@ -659,6 +659,7 @@
   /* V1 · Gerarchia: "La serata" — quote più grande e asimmetria editoriale */
   .about .quote { font-size: clamp(42px, 5.2vw, 64px); letter-spacing: -.02em; }
   .about .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); gap: 72px; }
+  @media (max-width: 1080px) { .about .wrap { grid-template-columns: 1fr; gap: 40px; } }   /* 2026-12-23: su tablet e telefono una colonna sola (prima restavano due colonne strette) */
   /* Filo azzurro sotto la citazione, richiama l'accento AI */
   .about .quote::after { content: ""; display: block; width: 72px; height: 2px; background: var(--cyan); margin-top: 20px; }
 
