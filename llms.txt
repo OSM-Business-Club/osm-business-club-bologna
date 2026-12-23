@@ -21,7 +21,7 @@
 - Webinar: online, 18:30–19:30, due al mese
 - Business Dinner: cene riservate, solo su invito personale
 - Business Show: serate speciali con speaker, su iscrizione (es. Business Show AI Edition, 5 febbraio 2027, Relais Villa Valfiore, San Lazzaro di Savena)
-- Workshop: pomeriggi pratici con speaker (es. "Marketing plan 2027", 20 gennaio 2027, in sede, gratuito su iscrizione)
+- Workshop: pomeriggi o giornate di lavoro pratico con speaker (es. "Marketing plan 2027", 20 gennaio 2027, in sede, gratuito; "Intelligenza Artificiale in Azienda" con Alessandro Stefano, 27 gennaio 2027, 10:00–18:00, Bologna, gratuito, si porta il proprio PC)
 - OSM Business Forum: conferenza con tanti imprenditori, in arrivo
 
 ## Temi
@@ -35,5 +35,8 @@ Si entra su invito o su candidatura. Ci si iscrive dal modulo del sito: la confe
 ## Pagine
 
 - [Home, calendario e iscrizioni](https://www.osmbusinessclubbologna.it/)
+- [Tutti i Workshop](https://www.osmbusinessclubbologna.it/workshop.html)
 - [Workshop Marketing plan 2027](https://www.osmbusinessclubbologna.it/workshop-michele-tampieri.html)
+- [Workshop Intelligenza Artificiale in Azienda](https://www.osmbusinessclubbologna.it/workshop-intelligenza-artificiale.html)
+- [Tutti i Business Show](https://www.osmbusinessclubbologna.it/business-show-eventi.html)
 - [Business Show AI Edition](https://www.osmbusinessclubbologna.it/business-show-ai.html)
