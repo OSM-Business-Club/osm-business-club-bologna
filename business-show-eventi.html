@@ -178,6 +178,16 @@
     .card .azione .btn { width: 100%; }
     .clist a, .clist span { font-size: 23px; }
   }
+  /* CURSORE PERSONALIZZATO (come la home, 2026-12-23) */
+  @media (hover: hover) and (pointer: fine) {
+    :root {
+      --cur-def: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='%23F6F1E7' stroke-width='3.2'/%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='%230E1F3A' stroke-width='1.4'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%230E1F3A' stroke='%23F6F1E7' stroke-width='1.5'/%3E%3C/svg%3E") 12 12, auto;
+      --cur-ptr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13.5' fill='none' stroke='%23F6F1E7' stroke-width='3.2'/%3E%3Ccircle cx='16' cy='16' r='13.5' fill='none' stroke='%230E1F3A' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%230E1F3A' stroke='%23F6F1E7' stroke-width='1.5'/%3E%3C/svg%3E") 16 16, pointer;
+    }
+    html { cursor: var(--cur-def); }
+    a, button, [role="button"], summary, label, select, .btn, .burger, nav a, .chips button { cursor: var(--cur-ptr); }
+    input, textarea { cursor: text; }
+  }
 </style>
 </head>
 <body>
