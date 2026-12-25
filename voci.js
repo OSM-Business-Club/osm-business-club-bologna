@@ -13,7 +13,7 @@
 var VOCI = [
   { id: 'xTXFldrS0ew', nome: 'Isabella Mainenti', ruolo: 'Socia e agente immobiliare, Le Chiavi di Casa', evento: '2026-11-27', quando: 'Business Show · 27 novembre 2026', foto: 'voce-isabella-mainenti.jpg' },
   { id: 'YzbbmFoDtrg', nome: 'Ludovica Nosari', ruolo: 'Gestoria Fabbricati', evento: '2026-11-27', quando: 'Business Show · 27 novembre 2026', foto: 'voce-ludovica-nosari.jpg' },
-  { id: '_sI-c6HsfNU', nome: 'Vittorio Pasello', ruolo: '', evento: '2026-11-27', quando: 'Business Show · 27 novembre 2026', foto: 'voce-vittorio-pasello.jpg' }
+  { id: '_sI-c6HsfNU', nome: 'Vittorio Pasello', ruolo: 'Pasello Trattamenti Termici S.r.l.', evento: '2026-11-27', quando: 'Business Show · 27 novembre 2026', foto: 'voce-vittorio-pasello.jpg' }
 ];
 
 (function () {
