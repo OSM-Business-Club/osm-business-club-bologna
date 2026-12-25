@@ -1,0 +1,34 @@
+/* LE VOCI DEL CLUB (2026-12-25): stile delle interviste video, uguale in home e nelle pagine Business Show (vedi voci.js) */
+.voci { background: var(--ivory, #F6F1E7); }
+.voci.bianco { background: var(--white, #FFFFFF); }
+.voci.linea { border-top: 1px solid var(--line, #DDD4C3); }
+.voci .wrap { display: grid; grid-template-columns: 1fr; gap: 48px; }
+.voci-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 260px)); gap: 32px; }
+.voce { margin: 0; }
+.voce-play, .voce-video {
+  display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; margin: 0;
+  border-radius: 14px; overflow: hidden; background: var(--navy, #0E1F3A);
+  box-shadow: 0 18px 40px -22px rgba(14, 31, 58, .55);
+}
+.voce-play { position: relative; cursor: pointer; }
+.voce-play img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.voce-play::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 31, 58, 0) 55%, rgba(14, 31, 58, .55) 100%); }
+.voce-icona {
+  position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%, -50%);
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(246, 241, 231, .94); color: var(--navy, #0E1F3A); padding-left: 4px;
+  transition: transform .3s ease, background .3s ease;
+}
+.voce-play:hover img { transform: scale(1.04); }
+.voce-play:hover .voce-icona { transform: translate(-50%, -50%) scale(1.08); background: #FFFFFF; }
+.voce-play:focus-visible { outline: 2px solid var(--navy, #0E1F3A); outline-offset: 4px; }
+.voce figcaption { margin-top: 14px; line-height: 1.35; }
+.voce figcaption b { display: block; font-family: var(--serif, Georgia, serif); font-size: 22px; font-weight: 600; color: var(--ink, #111); }
+.voce figcaption span { display: block; font-size: 15px; color: var(--text, #1E2430); }
+.voce figcaption small { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted, #5B6270); }
+@media (max-width: 900px) { .voci .wrap { gap: 36px; } }
+@media (max-width: 560px) {
+  .voci-lista { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-right: -16px; padding-right: 16px; }
+  .voce { flex: 0 0 72%; width: auto; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .voce-play img, .voce-icona { transition: none; } }

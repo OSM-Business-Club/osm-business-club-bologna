@@ -107,6 +107,8 @@
      Se la mappa non si carica, il sito mostra da solo Google Maps al suo posto. -->
 <link rel="stylesheet" href="leaflet.css">
 <script src="leaflet.js"></script>
+<link rel="stylesheet" href="voci.css">
+<script src="voci.js" defer></script>
 <style>
   :root {
     --navy: #0E1F3A;
@@ -1097,6 +1099,70 @@
       </div>
     </div>
   </section>
+
+  <!-- LE VOCI DEL CLUB (interviste video: lista VOCI in voci.js, stile in voci.css) -->
+  <section class="voci" id="voci">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Le voci del Club</p>
+        <h2>Cosa raccontano gli imprenditori del Club.</h2>
+        <p class="lead">Brevi interviste registrate durante i Business Show: titolari d'azienda del territorio raccontano cosa si portano a casa da una serata al Club.</p>
+      </div>
+      <div class="voci-lista" data-voci></div>
+    </div>
+  </section>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoObject",
+      "name": "Isabella Mainenti · Business Show OSM Business Club Bologna",
+      "description": "Intervista a Isabella Mainenti, socia e agente immobiliare dell'agenzia immobiliare Le Chiavi di Casa, al Business Show di OSM Business Club Bologna del 27 novembre 2026, al Relais Villa Valfiore di San Lazzaro di Savena.",
+      "thumbnailUrl": "https://www.osmbusinessclubbologna.it/voce-isabella-mainenti.jpg",
+      "uploadDate": "2026-12-25",
+      "embedUrl": "https://www.youtube.com/embed/xTXFldrS0ew",
+      "url": "https://www.youtube.com/shorts/xTXFldrS0ew",
+      "inLanguage": "it-IT",
+      "publisher": {
+        "@type": "Organization",
+        "name": "OSM Business Club Bologna",
+        "url": "https://www.osmbusinessclubbologna.it/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Ludovica Nosari · Business Show OSM Business Club Bologna",
+      "description": "Intervista a Ludovica Nosari, di Gestoria Fabbricati, al Business Show di OSM Business Club Bologna del 27 novembre 2026, al Relais Villa Valfiore di San Lazzaro di Savena.",
+      "thumbnailUrl": "https://www.osmbusinessclubbologna.it/voce-ludovica-nosari.jpg",
+      "uploadDate": "2026-12-25",
+      "embedUrl": "https://www.youtube.com/embed/YzbbmFoDtrg",
+      "url": "https://www.youtube.com/shorts/YzbbmFoDtrg",
+      "inLanguage": "it-IT",
+      "publisher": {
+        "@type": "Organization",
+        "name": "OSM Business Club Bologna",
+        "url": "https://www.osmbusinessclubbologna.it/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Vittorio Pasello · Business Show OSM Business Club Bologna",
+      "description": "Intervista a Vittorio Pasello, imprenditore nel settore dei trattamenti termici, al Business Show di OSM Business Club Bologna del 27 novembre 2026, al Relais Villa Valfiore di San Lazzaro di Savena.",
+      "thumbnailUrl": "https://www.osmbusinessclubbologna.it/voce-vittorio-pasello.jpg",
+      "uploadDate": "2026-12-25",
+      "embedUrl": "https://www.youtube.com/embed/_sI-c6HsfNU",
+      "url": "https://www.youtube.com/shorts/_sI-c6HsfNU",
+      "inLanguage": "it-IT",
+      "publisher": {
+        "@type": "Organization",
+        "name": "OSM Business Club Bologna",
+        "url": "https://www.osmbusinessclubbologna.it/"
+      }
+    }
+  ]
+}
+</script>
 
   <!-- IL TEAM (schede generate dalla lista TEAM nello script in fondo) -->
   <section class="team" id="team">
