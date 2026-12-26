@@ -11,9 +11,9 @@
    La pagina indica cosa mostrare con <div data-voci> (tutte) o <div data-voci="2026-11-27"> (solo quell'evento).
    Il video di YouTube si carica solo quando si preme play: la pagina resta leggera. */
 var VOCI = [
-  { id: 'xTXFldrS0ew', nome: 'Isabella Mainenti', ruolo: 'Socia e agente immobiliare, Le Chiavi di Casa', evento: '2026-11-27', quando: 'Business Show · 27 novembre 2026', foto: 'voce-isabella-mainenti.jpg' },
-  { id: 'YzbbmFoDtrg', nome: 'Ludovica Nosari', ruolo: 'Gestoria Fabbricati', evento: '2026-11-27', quando: 'Business Show · 27 novembre 2026', foto: 'voce-ludovica-nosari.jpg' },
-  { id: '_sI-c6HsfNU', nome: 'Vittorio Pasello', ruolo: 'Pasello Trattamenti Termici S.r.l.', evento: '2026-11-27', quando: 'Business Show · 27 novembre 2026', foto: 'voce-vittorio-pasello.jpg' }
+  { id: 'SxHHR5RD6YA', nome: 'Isabella Mainenti', ruolo: 'Socia e agente immobiliare, Le Chiavi di Casa', evento: '2026-11-27', quando: 'Business Show · 27 novembre 2026', foto: 'voce-isabella-mainenti.jpg' },
+  { id: 'uOm6I5b7W-0', nome: 'Ludovica Nosari', ruolo: 'Gestoria Fabbricati', evento: '2026-11-27', quando: 'Business Show · 27 novembre 2026', foto: 'voce-ludovica-nosari.jpg' },
+  { id: 'tWUYlwhCqBo', nome: 'Vittorio Pasello', ruolo: 'Pasello Trattamenti Termici S.r.l.', evento: '2026-11-27', quando: 'Business Show · 27 novembre 2026', foto: 'voce-vittorio-pasello.jpg' }
 ];
 
 (function () {
@@ -42,7 +42,7 @@ var VOCI = [
     var id = encodeURIComponent(b.getAttribute('data-yt'));
     /* pagina aperta dal PC (file://): YouTube rifiuta il player incorporato (errore 153, manca l'indirizzo del sito),
        quindi il video si apre direttamente su YouTube. Online il video parte dentro la pagina. */
-    if (location.protocol === 'file:') { window.open('https://www.youtube.com/shorts/' + id, '_blank', 'noopener'); return; }
+    if (location.protocol === 'file:') { window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener'); return; }
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&origin=' + encodeURIComponent(location.origin);
     f.title = b.getAttribute('data-titolo');
