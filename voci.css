@@ -2,6 +2,20 @@
 .voci { background: var(--ivory, #F6F1E7); }
 .voci.bianco { background: var(--white, #FFFFFF); }
 .voci.linea { border-top: 1px solid var(--line, #DDD4C3); }
+/* riquadro "Il Club raccontato dal fondatore" (home): blu, testo a sinistra e video a destra */
+.voci.presenta { background: var(--navy, #0E1F3A); color: var(--ivory, #F6F1E7); }
+.voci.presenta .wrap { grid-template-columns: minmax(0, 1fr) 300px; gap: 72px; align-items: center; }
+.voci.presenta .eyebrow { color: rgba(246, 241, 231, .62); }
+.voci.presenta h2 { color: var(--ivory, #F6F1E7); }
+.voci.presenta .lead { color: rgba(246, 241, 231, .82); margin-bottom: 36px; }
+.voci.presenta .voci-lista { display: block; }
+.voci.presenta .voce figcaption b { color: var(--ivory, #F6F1E7); }
+.voci.presenta .voce figcaption span { color: rgba(246, 241, 231, .82); }
+.voci.presenta .voce figcaption small { color: rgba(246, 241, 231, .62); }
+.voci.presenta .voce-play { box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .7); }
+.voci.presenta .voce-play:focus-visible { outline-color: var(--ivory, #F6F1E7); }
+@media (max-width: 900px) { .voci.presenta .wrap { grid-template-columns: 1fr; gap: 40px; } .voci.presenta .voci-lista .voce { max-width: 300px; } }
+@media (max-width: 560px) { .voci.presenta .voci-lista { display: block; overflow: visible; margin: 0; padding: 0; } .voci.presenta .voce { width: 100%; max-width: 320px; } }
 .voci .wrap { display: grid; grid-template-columns: 1fr; gap: 48px; }
 .voci-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 260px)); gap: 32px; }
 .voce { margin: 0; }
