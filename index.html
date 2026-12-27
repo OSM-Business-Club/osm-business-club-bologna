@@ -107,8 +107,8 @@
      Se la mappa non si carica, il sito mostra da solo Google Maps al suo posto. -->
 <link rel="stylesheet" href="leaflet.css">
 <script src="leaflet.js"></script>
-<link rel="stylesheet" href="voci.css?v=20261227">
-<script src="voci.js?v=20261227" defer></script>
+<link rel="stylesheet" href="voci.css?v=20261227b">
+<script src="voci.js?v=20261227b" defer></script>
 <style>
   :root {
     --navy: #0E1F3A;
@@ -763,6 +763,7 @@
       <span class="wordmark wm-fallback" hidden><b>OSM Business Club</b><span>Bologna</span></span>
     </a>
     <nav class="menu" id="menu">
+      <a href="#presentazione">Video</a>
       <a href="#club">Il Club</a>
       <a href="#per-chi">Per chi è</a>
       <a href="#formati">Formati</a>
@@ -838,6 +839,19 @@
     </div>
   </div>
 
+  <!-- IL CLUB RACCONTATO DAL FONDATORE (video di presentazione: voce con presentazione:true in voci.js, stile in voci.css) -->
+  <section class="voci presenta" id="presentazione">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Il Club raccontato dal fondatore</p>
+        <h2>Cos'è OSM Business Club Bologna, raccontato da chi l'ha fondato.</h2>
+        <p class="lead">Carlo Partipilo Papalia, fondatore del Club, spiega cos'è OSM Business Club Bologna, a chi si rivolge e cos'è il Business Show.</p>
+        <a class="btn btn-light" href="#iscriviti">Iscriviti al prossimo incontro</a>
+      </div>
+      <div class="voci-lista" data-presentazione></div>
+    </div>
+  </section>
+
   <!-- PERCHÉ NASCE -->
   <section class="why" id="club">
     <div class="wrap">
@@ -886,19 +900,6 @@
           <p>Non è un corso gratuito né una presentazione commerciale. Ogni incontro deve lasciarti qualcosa di concreto da applicare in azienda.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- IL CLUB RACCONTATO DAL FONDATORE (video di presentazione: voce con presentazione:true in voci.js, stile in voci.css) -->
-  <section class="voci presenta" id="presentazione">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Il Club raccontato dal fondatore</p>
-        <h2>Cos'è OSM Business Club Bologna, raccontato da chi l'ha fondato.</h2>
-        <p class="lead">Carlo Partipilo Papalia, fondatore del Club, spiega cos'è OSM Business Club Bologna, a chi si rivolge e cos'è il Business Show.</p>
-        <a class="btn btn-light" href="#iscriviti">Iscriviti al prossimo incontro</a>
-      </div>
-      <div class="voci-lista" data-presentazione></div>
     </div>
   </section>
 
