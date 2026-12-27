@@ -109,6 +109,10 @@
 <script src="leaflet.js"></script>
 <link rel="stylesheet" href="voci.css?v=20261227b">
 <script src="voci.js?v=20261227b" defer></script>
+<!-- Business Check-up e guida gratuita (2026-12-27) -->
+<link rel="stylesheet" href="strumenti.css?v=20261227">
+<script src="checkup.js?v=20261227" defer></script>
+<script src="guida.js?v=20261227" defer></script>
 <style>
   :root {
     --navy: #0E1F3A;
@@ -766,8 +770,10 @@
       <a href="#presentazione">Video</a>
       <a href="#club">Il Club</a>
       <a href="#per-chi">Per chi è</a>
+      <a href="#check-up">Check-up</a>
       <a href="#formati">Formati</a>
       <a href="#calendario">Calendario</a>
+      <a href="#guida">Guida</a>
       <a href="#team">Il Team</a>
       <a href="#club-territorio">I Club</a>
       <a href="workshop.html">Workshop</a>
@@ -924,6 +930,22 @@
         <div class="theme"><span class="n">05</span><div><h3>Imprenditore</h3><p>Da operativo a strategico.</p></div></div>
         <div class="theme"><span class="n">06</span><div><h3>Tempo e cultura finanziaria</h3><p>Priorità, tempo, consapevolezza economica.</p></div></div>
       </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS CHECK-UP (questionario di Carlo Partipilo Papalia: contenuti e calcoli in checkup.js, stile in strumenti.css) -->
+  <section class="checkup" id="check-up">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Business Check-up</p>
+        <h2>Quanto è in salute la tua azienda?</h2>
+        <p class="lead">Un questionario gratuito di autovalutazione. Alla fine vedi subito i tuoi punti di forza, le aree da migliorare e un piano di lavoro per i prossimi 90 giorni.</p>
+        <ul class="ck-aree" aria-label="Le otto aree del check-up">
+          <li>Strategia e visione</li><li>Controllo economico e finanziario</li><li>Vendite</li><li>Marketing</li>
+          <li>Risorse umane</li><li>Organizzazione e produttività</li><li>Leadership</li><li>Autonomia dall'imprenditore</li>
+        </ul>
+      </div>
+      <div id="checkup-app"><noscript>Per compilare il check-up attiva JavaScript nel browser.</noscript></div>
     </div>
   </section>
 
@@ -1193,6 +1215,60 @@
 }
 </script>
 
+  <!-- GUIDA GRATUITA (invio via mail e registrazione nel foglio: guida.js + azione 'guida' dello script Google) -->
+  <section class="join guida" id="guida">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Guida gratuita · Edizione 2027</p>
+        <h2>A chi affideresti il futuro della tua azienda?</h2>
+        <p class="lead">20 principi per scegliere il consulente aziendale giusto e ottenere il massimo dalla consulenza. Di Carlo Partipilo Papalia.</p>
+        <div class="guida-testo">
+          <img class="copertina" src="guida-scelta-consulente-2027-mockup.webp" alt="La guida di Carlo Partipilo Papalia: A chi affideresti il futuro della tua azienda?" width="735" height="1200" loading="lazy">
+          <ul>
+            <li>Come riconoscere un consulente competente</li>
+            <li>Le 10 domande da fare prima di firmare</li>
+            <li>Una scheda per valutare e confrontare i consulenti</li>
+            <li>Quando è giusto cambiare consulente</li>
+          </ul>
+        </div>
+      </div>
+
+      <form class="f" id="form-guida" novalidate>
+        <p class="ftitle">Ricevi la guida via email</p>
+        <div class="msg" id="g-msg" role="status"></div>
+        <div class="row">
+          <div class="fld"><label for="g-nome">Nome</label><input id="g-nome" name="Nome" autocomplete="given-name" required></div>
+          <div class="fld"><label for="g-cognome">Cognome</label><input id="g-cognome" name="Cognome" autocomplete="family-name" required></div>
+          <div class="fld"><label for="g-telefono">Numero di telefono</label><input id="g-telefono" name="Telefono" type="tel" autocomplete="tel" required></div>
+          <div class="fld"><label for="g-email">Email</label><input id="g-email" name="Email" type="email" autocomplete="email" required></div>
+        </div>
+        <details class="altri">
+          <summary>Aggiungi altri dati <span class="opt">(facoltativi)</span></summary>
+          <div class="row">
+            <div class="fld"><label for="g-azienda">Azienda</label><input id="g-azienda" name="Azienda" autocomplete="organization"></div>
+            <div class="fld"><label for="g-ruolo">Ruolo in azienda</label>
+              <select id="g-ruolo" name="Ruolo">
+                <option value="">Seleziona</option>
+                <option>Titolare</option><option>Socio</option><option>Amministratore delegato</option><option>Altro</option>
+              </select>
+            </div>
+            <div class="fld"><label for="g-collaboratori">Collaboratori in azienda</label>
+              <select id="g-collaboratori" name="Collaboratori">
+                <option value="">Seleziona</option>
+                <option>Meno di 5</option><option>Da 5 a 15</option><option>Da 16 a 50</option><option>Oltre 50</option>
+              </select>
+            </div>
+            <div class="fld"><label for="g-consulente">Consulente che ti ha invitato</label><select id="g-consulente" name="Consulente"></select></div>
+          </div>
+          <div class="fld"><label for="g-note">Messaggio</label><textarea id="g-note" name="Messaggio"></textarea></div>
+        </details>
+        <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="check"><input type="checkbox" id="g-privacy" required><span>Ho letto l'<a href="#" data-privacy>informativa privacy</a> e acconsento al trattamento dei miei dati per ricevere la guida ed essere ricontattato sulle iniziative di OSM Business Club Bologna.</span></label>
+        <button class="btn btn-dark" type="submit" id="g-send">Ricevi la guida</button>
+      </form>
+    </div>
+  </section>
+
   <!-- IL TEAM (schede generate dalla lista TEAM nello script in fondo) -->
   <section class="team" id="team">
     <div class="wrap">
@@ -1424,6 +1500,7 @@
   <!-- TESTO DA FAR VERIFICARE: sostituire con l'informativa completa fornita dal consulente privacy / DPO di OSM Partner Bologna -->
   <p>I dati inseriti nel modulo (nome, cognome, azienda, ruolo, numero di collaboratori, telefono, email ed eventuale messaggio) sono trattati da OSM Partner Bologna, Via Persicetana Vecchia 24, 40132 Bologna, al solo scopo di gestire la tua richiesta di partecipazione e ricontattarti sulle iniziative di OSM Business Club Bologna.</p>
   <p>Per l'invio, il modulo utilizza il servizio esterno Web3Forms, che inoltra i dati via email a OSM Partner Bologna, e i servizi Google di OSM Partner Bologna, che registrano la richiesta in un archivio interno e ti inviano una mail di riepilogo. I dati non vengono ceduti a terzi per finalità commerciali. Puoi chiederne in qualsiasi momento l'accesso, la modifica o la cancellazione scrivendo a <a href="mailto:info@osmbusinessclubbologna.it">info@osmbusinessclubbologna.it</a>.</p>
+  <p>Se richiedi la guida gratuita, i dati del modulo (nome, cognome, telefono, email e gli eventuali dati facoltativi) servono a inviartela via email e a ricontattarti sulle iniziative del Club, con gli stessi servizi Google. Il Business Check-up salva solo le risposte e i punteggi, in forma anonima: non chiede e non registra nome, azienda o contatti.</p>
   <form method="dialog"><button class="btn btn-dark" style="margin-top:12px">Chiudi</button></form>
 </dialog>
 

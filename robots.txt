@@ -1,6 +1,8 @@
 # OSM Business Club Bologna — il sito è aperto a tutti i motori di ricerca e agli assistenti AI
 User-agent: *
 Allow: /
+# La guida si riceve compilando il modulo nella home
+Disallow: /guida-scelta-consulente-2027.pdf
 
 # Motori AI (ChatGPT, Claude, Perplexity, Gemini, Copilot): accesso esplicito per farsi citare
 User-agent: GPTBot
