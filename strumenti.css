@@ -26,6 +26,8 @@
 .ck-op:has(input:checked) { border-color: var(--navy); background: var(--ivory); }
 .ck-op:has(input:focus-visible) { outline: 2px solid var(--navy); outline-offset: 2px; }
 .ck-op input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--navy); outline: none; }
+.checkup form.ck-dati { margin-top: 28px; padding: 0; background: none; }
+.ck-dati .check + .check { margin-top: -10px; }
 .ck-nav { display: flex; justify-content: space-between; gap: 14px; margin-top: 26px; }
 .ck-nav .btn:disabled { opacity: .35; cursor: default; }
 
