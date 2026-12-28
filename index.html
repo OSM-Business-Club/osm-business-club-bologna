@@ -743,6 +743,9 @@
     font-size: 14px; font-family: var(--sans); color: var(--muted); line-height: 1.4;
   }
 
+  /* FOTO NELLE SCHEDE "CHI INCONTRI AL CLUB" (2026-12-28) */
+  .mgrid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 22px; }
+
   /* CURSORE PERSONALIZZATO 2026-12-22 */
   @media (hover: hover) and (pointer: fine) {
     :root {
@@ -1136,9 +1139,9 @@
       <p class="eyebrow">Chi incontri al Club</p>
       <h2>Persone che vivono i tuoi stessi problemi.</h2>
       <div class="mgrid">
-        <div><span class="tag">Imprenditori</span><h3>Titolari del territorio</h3><p>Aziende bolognesi con persone e processi da gestire: il confronto nasce tra chi prende ogni giorno le stesse decisioni.</p></div>
-        <div><span class="tag">Speaker</span><h3>Esperienza sul campo</h3><p>Chi sale sul palco porta casi reali e strumenti da usare subito in azienda.</p></div>
-        <div><span class="tag">Consulenti</span><h3>OSM Partner Bologna</h3><p>Consulenti che affiancano ogni giorno le aziende su persone, organizzazione, numeri e vendite. Al Club ascoltano prima di proporre.</p></div>
+        <div><img src="serata-incontri.webp" alt="Imprenditori che si confrontano durante un Business Show" width="2000" height="1336" loading="lazy"><span class="tag">Imprenditori</span><h3>Titolari del territorio</h3><p>Aziende bolognesi con persone e processi da gestire: il confronto nasce tra chi prende ogni giorno le stesse decisioni.</p></div>
+        <div><img src="serata-palco.webp" alt="Uno speaker spiega una slide davanti alla sala piena" width="2000" height="1336" loading="lazy"><span class="tag">Speaker</span><h3>Esperienza sul campo</h3><p>Chi sale sul palco porta casi reali e strumenti da usare subito in azienda.</p></div>
+        <div><img src="serata-06.webp" alt="Saluti al tavolo tra gli ospiti del Business Show" width="1000" height="668" loading="lazy"><span class="tag">Consulenti</span><h3>OSM Partner Bologna</h3><p>Consulenti che affiancano ogni giorno le aziende su persone, organizzazione, numeri e vendite. Al Club ascoltano prima di proporre.</p></div>
       </div>
     </div>
   </section>
@@ -1484,7 +1487,7 @@ var EVENTI = [
   { data: '2027-02-08', formato: 'day',    nome: 'Business Monday', tema: 'Analisi Finanziaria', titolo: "Leggere il bilancio da imprenditore, non da commercialista." },
   { data: '2027-02-11', formato: 'webinar', nome: 'Webinar',         tema: 'Analisi Finanziaria', titolo: "Fatturato, utile e cassa non sono la stessa cosa." },
   { data: '2027-02-22', formato: 'day',     nome: 'Business Monday', tema: 'Time Management', titolo: "Meno urgenze, più priorità: la settimana del titolare." },
-  { data: '2027-02-24', formato: 'workshop', nome: 'Workshop Gestione Finanziaria Edition', tema: 'Gestione Finanziaria', titolo: 'Workshop pratico per imprenditori, con Alessandro Bergamini.', dove: 'Bologna · Location da definire · Orari in arrivo', luogo: 'da-definire' },
+  { data: '2027-02-24', formato: 'workshop', nome: 'Workshop Gestione Finanziaria Edition', tema: 'Gestione Finanziaria', titolo: "Il Metodo dell'Utile: costruisci il piano finanziario della tua azienda, con Alessandro Bergamini.", dove: 'Zanhotel & Meeting Centergross · Bologna · 10:00–18:00', luogo: 'da-definire' },
   { data: '2027-03-01', formato: 'webinar', nome: 'Webinar',         tema: 'Time Management', titolo: "Saper dire di no: lo strumento più sottovalutato." },
   { data: '2027-03-08', formato: 'day',     nome: 'Business Monday', tema: 'Investimenti', titolo: "Dall'utile al patrimonio: cosa fare con quello che l'azienda guadagna." },
   { data: '2027-03-16', formato: 'webinar', nome: 'Webinar',         tema: 'Investimenti', titolo: "Conti deposito, titoli di Stato, ETF: orientarsi prima di scegliere." },
@@ -1528,7 +1531,7 @@ var TEAM = [
     descrizione: "Ha fondato OSM Business Club per dare agli imprenditori del territorio un luogo in cui confrontarsi e crescere insieme. Come Direttore Tecnico di OSM Partner Bologna guida il metodo con cui i consulenti affiancano le aziende e, da Senior Consultant, lavora ogni giorno al fianco dei titolari su organizzazione, persone e risultati." },
   { nome: 'Carlo Gorgò',             ruolo: 'Direttore Vendite OSM Partner Bologna · Senior Consultant · HR e Finance Specialist', foto: 'team-carlo-gorgo.jpg',
     descrizione: "Dirige l'area vendite di OSM Partner Bologna e affianca gli imprenditori come Senior Consultant. Le sue specialità sono le risorse umane e la finanza: dalla selezione e gestione dei collaboratori alla lettura dei numeri che contano, aiuta i titolari a prendere decisioni su basi solide." },
-  { nome: 'Silvia Gentilini',        ruolo: 'Senior Consultant', foto: '',
+  { nome: 'Silvia Gentilini',        ruolo: 'Senior Consultant', foto: 'team-silvia-gentilini.jpg',
     descrizione: "Senior Consultant di OSM Partner Bologna, accompagna i titolari d'azienda nel mettere ordine in organizzazione, ruoli e processi, perché l'azienda funzioni al meglio anche quando l'imprenditore non c'è." },
   { nome: 'Francesco Rea',           ruolo: 'Beauty Consultant', foto: 'team-francesco-rea.jpg',
     descrizione: "Consulente per il mondo beauty: centri estetici, saloni e attività del benessere. Affianca i titolari nella gestione del team, nell'organizzazione del lavoro e nella crescita del centro, perché la passione per il proprio mestiere diventi anche un'impresa solida." },

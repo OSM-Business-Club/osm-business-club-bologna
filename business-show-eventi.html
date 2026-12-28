@@ -283,6 +283,12 @@
     .card .azione .btn { width: 100%; }
     .clist a, .clist span { font-size: 23px; }
   }
+  /* FOTO DEL BUSINESS SHOW DEL 27/11/2026 (2026-12-28) */
+  .album { overflow: hidden; padding-bottom: 96px; } .album h2 { max-width: none; }
+  .striscia { display: flex; gap: 14px; margin-top: 40px; padding: 0 max(24px, calc(50vw - 576px)) 20px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: #0E1F3A #ECE4D4; }
+  .striscia:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .striscia img { flex: none; height: min(420px, 46vh, 54vw); width: auto; max-width: none; scroll-snap-align: center; }
+
   /* CURSORE PERSONALIZZATO (come la home, 2026-12-23) */
   @media (hover: hover) and (pointer: fine) {
     :root {
@@ -364,6 +370,23 @@
         <p class="lead">Il fondatore del Club, Carlo Partipilo Papalia, e gli imprenditori intervistati durante le serate raccontano cos'è un Business Show.</p>
       </div>
       <div class="voci-lista" data-voci data-con-presentazione></div>
+    </div>
+  </section>
+
+  <section class="album" id="foto">
+    <div class="wrap">
+      <p class="eyebrow">Business Show, 27 novembre 2026</p>
+      <h2>Le foto dell'ultima serata.</h2>
+    </div>
+    <div class="striscia" tabindex="0" role="group" aria-label="Foto della serata, da scorrere">
+      <img src="serata-01.webp" alt="Ospiti in piedi accanto all'albero di Natale durante l'aperitivo" width="1000" height="667" loading="lazy">
+      <img src="serata-05.webp" alt="Tre ospiti sorridono a tavola" width="1000" height="667" loading="lazy">
+      <img src="serata-03.webp" alt="Due relatori parlano con la sala" width="1000" height="667" loading="lazy">
+      <img src="serata-04.webp" alt="Un primo piatto servito durante la cena" width="1000" height="667" loading="lazy">
+      <img src="serata-08.webp" alt="Due imprenditori parlano agli ospiti" width="1000" height="667" loading="lazy">
+      <img src="serata-02.webp" alt="Il menu della serata sul tavolo apparecchiato" width="1000" height="667" loading="lazy">
+      <img src="serata-07.webp" alt="Uno speaker spiega una slide sulle vendite" width="1000" height="667" loading="lazy">
+      <img src="serata-06.webp" alt="Un padrone di casa saluta gli ospiti al tavolo" width="1000" height="667" loading="lazy">
     </div>
   </section>
 
