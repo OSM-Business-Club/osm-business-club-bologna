@@ -709,6 +709,36 @@
   /* telefono: la mail lunga nei contatti e le entrate laterali non allargano la pagina (2026-12-28) */
   body { overflow-x: clip; }
   .contacts .wrap > *, .clist li > * { min-width: 0; overflow-wrap: anywhere; }
+
+  /* BANNER "DAL FATTURATO ALL'UTILE" (2026-12-28) */
+  .conto-banner { position: relative; padding: 88px 0; background: var(--navy); overflow: hidden; }
+  .conto-banner > img { position: absolute; top: 0; right: 0; width: 51%; height: 100%; object-fit: cover; object-position: 12% 50%; }
+  .conto-banner::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 51.2%; background: linear-gradient(90deg, #0E1F3A 0%, rgba(14, 31, 58, .55) 9%, rgba(14, 31, 58, 0) 26%); }
+  .conto-banner .wrap { position: relative; z-index: 1; }
+  .conto { width: min(520px, 46%); }
+  .conto h2 { color: var(--ivory); max-width: 16ch; text-wrap: balance; }
+  .conto dl { margin: 40px 0 0; }
+  .conto dl > div { display: grid; grid-template-columns: 128px 1fr; align-items: center; gap: 16px; padding: 9px 0; }
+  .conto dt { color: var(--on-navy); font-size: 16px; }
+  .conto dd { margin: 0; display: grid; grid-template-columns: 1fr 108px; align-items: center; gap: 16px; }
+  .conto i { display: block; height: 22px; margin-left: var(--da); width: var(--largo); background: var(--ivory); transform-origin: 0 50%; }
+  .conto b { color: var(--ivory); font-weight: 600; text-align: right; white-space: nowrap; }
+  .conto .esce i { background: rgba(246, 241, 231, .3); transform-origin: 100% 50%; }
+  .conto .esce b { color: var(--on-navy); font-weight: 400; }
+  .conto .utile { margin-top: 8px; padding-top: 17px; border-top: 1px solid var(--navy-line); }
+  .conto .utile i { background: var(--gold-2); }
+  .conto .utile dt { color: var(--gold-2); font-weight: 600; } .conto .utile b { color: var(--gold-2); font-family: var(--serif); font-size: 28px; line-height: 1; }
+  .conto p { margin: 28px 0 0; color: var(--on-navy); font-size: 16px; max-width: 44ch; }
+  .conto i, .conto b { transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .5s; transition-delay: calc(var(--n) * .28s); }
+  .conto.attesa i { transform: scaleX(0); } .conto.attesa b { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .conto i, .conto b { transition: none; } }
+  @media (max-width: 960px) {
+    .conto-banner { padding: 0 0 72px; }
+    .conto-banner > img { position: static; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .conto-banner::after { display: none; }
+    .conto { width: auto; max-width: 620px; padding-top: 48px; }
+  }
+  @media (max-width: 480px) { .conto dl > div { grid-template-columns: 1fr; gap: 6px; padding: 10px 0; } .conto dd { grid-template-columns: 1fr 96px; gap: 12px; } .conto .utile { padding-top: 18px; } }
 </style>
 </head>
 <body>
@@ -785,6 +815,24 @@
       <span>Piano finanziario</span><span>Marginalità</span><span>Punto di pareggio</span><span>Prezzi</span><span>Piano di cassa</span><span>Budget e previsioni</span>
     </div>
   </div>
+
+  <!-- BANNER: DAL FATTURATO ALL'UTILE (2026-12-28) — cifre di esempio: 100.000 - 55.000 = 45.000; 45.000 - 36.000 = 9.000 -->
+  <section class="conto-banner" aria-labelledby="conto-t">
+    <img src="workshop-numeri.jpg" alt="Scrivania con faldoni di budget e controllo di gestione, prospetti, calcolatrice e un computer con i grafici" width="1600" height="900">
+    <div class="wrap">
+      <div class="conto">
+        <h2 id="conto-t">Di quello che fatturi, quanto ti resta?</h2>
+        <dl>
+          <div class="" style="--da:0%;--largo:100%;--n:0"><dt>Fatturato</dt><dd><i aria-hidden="true"></i><b>100.000 €</b></dd></div>
+          <div class="esce" style="--da:45%;--largo:55%;--n:1"><dt>Costi variabili</dt><dd><i aria-hidden="true"></i><b>− 55.000 €</b></dd></div>
+          <div class="" style="--da:0%;--largo:45%;--n:2"><dt>Margine</dt><dd><i aria-hidden="true"></i><b>45.000 €</b></dd></div>
+          <div class="esce" style="--da:9%;--largo:36%;--n:3"><dt>Costi fissi</dt><dd><i aria-hidden="true"></i><b>− 36.000 €</b></dd></div>
+          <div class="utile" style="--da:0%;--largo:9%;--n:4"><dt>Utile</dt><dd><i aria-hidden="true"></i><b>9.000 €</b></dd></div>
+        </dl>
+        <p>Esempio di un mese. Al workshop fai questo conto con i numeri della tua azienda.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- IL WORKSHOP -->
   <section class="about" id="serata">
@@ -1285,6 +1333,15 @@ function coriandoli() {
   document.addEventListener('transitionend', function (e) {
     if (e.target.classList && e.target.classList.contains('in') && e.propertyName === 'opacity') e.target.style.transitionDelay = '';
   });
+})();
+
+/* Banner "Dal fatturato all'utile": le barre si aprono quando arrivano a schermo */
+(function () {
+  var c = document.querySelector('.conto');
+  if (!c || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  c.classList.add('attesa');
+  var o = new IntersectionObserver(function (v) { if (v[0].isIntersecting) { c.classList.remove('attesa'); o.disconnect(); } }, { threshold: .35 });
+  o.observe(c);
 })();
 </script>
 </body>
