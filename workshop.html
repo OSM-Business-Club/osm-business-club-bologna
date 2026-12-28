@@ -107,8 +107,23 @@
   .hero .numeri div + div { padding-left: 20px; border-left: 1px solid var(--navy-line); }
   .hero .numeri small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--on-navy-soft); }
   .hero .numeri b { font-family: var(--serif); font-size: 30px; font-weight: 600; color: var(--ivory); }
-  .hero .righe { position: absolute; right: -150px; top: 50%; transform: translateY(-50%); width: 480px; opacity: .1; pointer-events: none; }
-  @media (max-width: 1599px) { .hero .righe { display: none; } }
+  /* SPEAKER NEL BANNER (2026-12-28) — stessa logica del video dei Business Show: immagine sotto, velo blu, testo sopra */
+  .hero > .wrap { position: relative; z-index: 1; }
+  .hero-speaker { position: absolute; inset: 0; z-index: 0; display: flex; justify-content: flex-end; align-items: flex-end; padding-right: max(0px, calc(50vw - 760px)); pointer-events: none; }
+  .hero-speaker::before { content: ''; position: absolute; inset: 0; background: radial-gradient(55% 85% at 72% 50%, #B9CAE6 0%, #5F7FBC 50%, #1E3560 100%); }
+  .hero-speaker img { position: relative; flex: none; width: auto; max-width: none; height: min(76%, 38vw); margin-left: calc(-1 * min(150px, 10.2vw)); animation: speakerIn 1.1s .2s both; }
+  @media (min-width: 861px) { .hero-speaker img[data-speaker="Michele Tampieri"] { margin-right: calc(-1 * min(88px, 6.1vw)); } }
+  .hero-speaker img:nth-child(even) { z-index: 1; }
+  @keyframes speakerIn { from { opacity: 0; } }
+  .hero-veil { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(14, 31, 58, .96) 0%, rgba(14, 31, 58, .86) 32%, rgba(14, 31, 58, .64) 52%, rgba(14, 31, 58, .5) 100%), linear-gradient(0deg, rgba(14, 31, 58, .5), rgba(14, 31, 58, 0) 45%); }
+  @media (max-width: 1080px) { .hero-veil { background: linear-gradient(90deg, rgba(14, 31, 58, .9) 0%, rgba(14, 31, 58, .84) 50%, rgba(14, 31, 58, .6) 100%); } }
+  @media (max-width: 640px) {
+    .hero { padding-bottom: 250px !important; }
+    .hero-speaker { justify-content: center; padding: 0; }
+    .hero-speaker img, .hero-speaker img[data-speaker] { height: 58vw; margin: 0 -9vw; }
+    .hero-veil { background: linear-gradient(0deg, rgba(14, 31, 58, .42) 0, rgba(14, 31, 58, .5) 190px, rgba(14, 31, 58, .92) 300px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-speaker img { animation: none; } }
 
   /* elenco dei workshop */
   .lista .head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; }
@@ -181,7 +196,6 @@
     .card .azione .nota { text-align: left; flex: 1; }
     .passi { grid-template-columns: 1fr; gap: 36px; }
     .contacts .wrap { grid-template-columns: 1fr; gap: 40px; }
-    .hero .righe { display: none; }
   }
   @media (max-width: 640px) {
     body { font-size: 16px; }
@@ -237,10 +251,16 @@
 
 <main>
   <section class="hero">
-    <svg class="righe" viewBox="0 0 400 400" aria-hidden="true">
-      <g fill="none" stroke="#F6F1E7" stroke-width="1.2"><rect x="60" y="60" width="280" height="200" rx="4"/><path d="M90 220 L150 170 L200 190 L260 120 L310 100"/><path d="M120 260 L100 340 M280 260 L300 340 M200 260 V300"/></g>
-      <g fill="#F6F1E7"><circle cx="150" cy="170" r="5"/><circle cx="200" cy="190" r="5"/><circle cx="260" cy="120" r="5"/><circle cx="310" cy="100" r="7"/></g>
-    </svg>
+    <!-- Gli speaker dei prossimi workshop, sotto il velo blu come il video dei Business Show (2026-12-28).
+         Per aggiungerne uno: foto scontornata "banner-speaker-nome.webp" e una riga qui, con data-speaker uguale al nome scritto in WORKSHOP ("chi").
+         Chi non ha più workshop in programma sparisce da solo. -->
+    <div class="hero-speaker" aria-hidden="true">
+      <img src="banner-speaker-michele-tampieri.webp" alt="" data-speaker="Michele Tampieri">
+      <img src="banner-speaker-carlo-partipilo-papalia.webp" alt="" data-speaker="Carlo Partipilo Papalia">
+      <img src="banner-speaker-alessandro-stefano.webp" alt="" data-speaker="Alessandro Stefano">
+      <img src="banner-speaker-alessandro-bergamini.webp" alt="" data-speaker="Alessandro Bergamini">
+    </div>
+    <span class="hero-veil" aria-hidden="true"></span>
     <div class="wrap">
       <p class="eyebrow">Workshop · OSM Business Club Bologna</p>
       <h1>I Workshop <em>del Club</em></h1>
@@ -316,11 +336,11 @@
    Per un nuovo workshop: aggiungere una riga qui E la riga in EVENTI di index.html.
    ===================================================================== */
 var WORKSHOP = [
-  { data: '2027-01-20', tema: 'Marketing', colore: '#C98A2B', titolo: 'Marketing plan 2027', chi: 'Michele Tampieri e Carlo Partipilo Papalia', orario: '14:30 – 18:30', dove: 'In sede, Bologna', gratuito: true, pagina: 'workshop-michele-tampieri.html', foto: 'speaker-michele-tampieri.png' },
-  { data: '2027-01-27', tema: 'Intelligenza Artificiale', colore: '#2B78AE', titolo: 'Intelligenza Artificiale in Azienda', chi: 'Alessandro Stefano', orario: '10:00 – 18:00', dove: 'Bologna · location in arrivo', gratuito: true, pagina: 'workshop-intelligenza-artificiale.html', foto: 'speaker-alessandro-stefano.jpg' },
-  { data: '2027-02-24', tema: 'Gestione Finanziaria', colore: '#2E6B4F', titolo: "Il Metodo dell'Utile", chi: 'Alessandro Bergamini', orario: '10:00 – 18:00', dove: 'Zanhotel & Meeting Centergross, Bologna', gratuito: true, pagina: 'workshop-gestione-finanziaria.html', foto: 'speaker-alessandro-bergamini.jpg' },
-  { data: '2027-05-13', tema: 'Intelligenza Artificiale', colore: '#2B78AE', titolo: 'Intelligenza Artificiale in Azienda', chi: 'Alessandro Stefano', orario: 'In arrivo', dove: 'Bologna · location in arrivo', foto: 'speaker-alessandro-stefano.jpg' },
-  { data: '2027-06-29', tema: 'Gestione Finanziaria', colore: '#2E6B4F', titolo: 'Gestione Finanziaria Edition', chi: 'Alessandro Bergamini', orario: 'In arrivo', dove: 'Bologna · location in arrivo', foto: 'speaker-alessandro-bergamini.jpg' }
+  { data: '2027-01-20', tema: 'Marketing', colore: '#C98A2B', titolo: 'Marketing plan 2027', chi: 'Michele Tampieri e Carlo Partipilo Papalia', orario: '14:30 – 18:30', dove: 'In sede, Bologna', gratuito: true, pagina: 'workshop-michele-tampieri.html', foto: 'tondo-michele-tampieri.jpg' },
+  { data: '2027-01-27', tema: 'Intelligenza Artificiale', colore: '#2B78AE', titolo: 'Intelligenza Artificiale in Azienda', chi: 'Alessandro Stefano', orario: '10:00 – 18:00', dove: 'Bologna · location in arrivo', gratuito: true, pagina: 'workshop-intelligenza-artificiale.html', foto: 'tondo-alessandro-stefano.jpg' },
+  { data: '2027-02-24', tema: 'Gestione Finanziaria', colore: '#2E6B4F', titolo: "Il Metodo dell'Utile", chi: 'Alessandro Bergamini', orario: '10:00 – 18:00', dove: 'Zanhotel & Meeting Centergross, Bologna', gratuito: true, pagina: 'workshop-gestione-finanziaria.html', foto: 'tondo-alessandro-bergamini.jpg' },
+  { data: '2027-05-13', tema: 'Intelligenza Artificiale', colore: '#2B78AE', titolo: 'Intelligenza Artificiale in Azienda', chi: 'Alessandro Stefano', orario: 'In arrivo', dove: 'Bologna · location in arrivo', foto: 'tondo-alessandro-stefano.jpg' },
+  { data: '2027-06-29', tema: 'Gestione Finanziaria', colore: '#2E6B4F', titolo: 'Gestione Finanziaria Edition', chi: 'Alessandro Bergamini', orario: 'In arrivo', dove: 'Bologna · location in arrivo', foto: 'tondo-alessandro-bergamini.jpg' }
 ];
 
 var MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
@@ -384,6 +404,9 @@ chips.addEventListener('click', function (e) {
 });
 if (temi.length < 2) chips.hidden = true;
 
+document.querySelectorAll('.hero-speaker img').forEach(function (img) {
+  if (!prossimi.some(function (w) { return w.chi.indexOf(img.getAttribute('data-speaker')) > -1; })) img.remove();
+});
 document.getElementById('n-ws').textContent = prossimi.length;
 document.getElementById('n-temi').textContent = temi.length;
 if (prossimi.length) { var p0 = parseData(prossimi[0].data); document.getElementById('n-prossimo').textContent = p0.getDate() + ' ' + MESI[p0.getMonth()]; }
