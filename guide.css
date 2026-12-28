@@ -1,0 +1,92 @@
+/* GUIDE DEL CLUB (2026-12-28): "La Guida del mese" in home, guide.html e pagina di ogni guida. Logica in guide.js, elenco in guide-dati.js. */
+
+/* ---------- La Guida del mese (home e guide.html) ---------- */
+section.guida-mese { background: var(--white); }
+.guida-mese .wrap, article.mese { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 88px; align-items: center; }
+.libro img { width: 100%; height: auto; display: block; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.libro:hover img { transform: translateY(-6px); }
+.guida-mese h2 { max-width: 16ch; }
+article.mese { margin-top: 48px; padding: 48px 56px; background: var(--white); border: 1px solid var(--line); }
+article.mese h3 { font-size: clamp(34px, 4vw, 50px); max-width: 18ch; }
+.testo .autore, .gcard .autore { margin: 10px 0 0; font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--navy); }
+.testo ul { list-style: none; margin: 28px 0 0; padding: 0; }
+.testo li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.45; }
+.testo li:last-child { border-bottom: 1px solid var(--line); }
+.testo .azioni { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.testo .nota { margin: 16px 0 0; font-size: 15px; color: var(--muted); }
+
+/* ---------- le altre guide ---------- */
+.altre { margin-top: 88px; }
+.altre .griglia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
+.gcard { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; padding: 28px; background: var(--white); border: 1px solid var(--line); }
+.gcard .quando { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.gcard h3 { font-size: 27px; line-height: 1.12; }
+.gcard p { margin: 10px 0 0; font-size: 16px; line-height: 1.5; }
+.gcard .btn { margin-top: 20px; }
+
+/* ---------- pagina di una guida ---------- */
+.hero.apre { padding: 80px 0 96px; }
+.hero.apre .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 500px; gap: 80px; align-items: start; }
+.hero.apre h1 { font-size: clamp(40px, 4.6vw, 62px); line-height: 1; max-width: 13ch; }
+.hero.apre .autore { margin: 14px 0 0; font-family: var(--serif); font-style: italic; font-size: 23px; color: var(--ivory); }
+.hero.apre .copertina { width: 270px; height: auto; margin-top: 36px; }
+.pag-guida .f { padding: 44px; background: var(--ivory); color: var(--text); position: relative; z-index: 1; }
+.pag-guida .f .ftitle { margin: 0 0 10px; font-family: var(--serif); font-size: 32px; font-weight: 600; line-height: 1.1; color: var(--ink); }
+.pag-guida .f .intro { margin: 0 0 24px; font-size: 16px; line-height: 1.55; }
+.pag-guida .f .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+.pag-guida .f .fld { margin-bottom: 18px; }
+.pag-guida .f label { display: block; margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.pag-guida .f input, .pag-guida .f select, .pag-guida .f textarea { width: 100%; min-width: 0; padding: 14px; font: 400 16px var(--sans); color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 0; caret-color: var(--navy); }
+.pag-guida .f input, .pag-guida .f select { height: 52px; }
+.pag-guida .f textarea { min-height: 88px; resize: vertical; }
+.pag-guida .f input:focus, .pag-guida .f select:focus, .pag-guida .f textarea:focus { outline: 2px solid var(--navy); outline-offset: 1px; border-color: var(--navy); }
+.pag-guida .f .check { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; margin: 6px 0 24px; font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--muted); }
+.pag-guida .f .check input { width: 18px; height: 18px; margin: 2px 0 0; padding: 0; accent-color: var(--navy); }
+.pag-guida .f .check a { color: var(--navy); font-weight: 600; }
+.pag-guida .f .btn { width: 100%; padding: 19px; font-size: 17px; }
+.pag-guida .f .btn:disabled { opacity: .6; }
+.pag-guida .f .opt { font-weight: 400; color: var(--muted); }
+.pag-guida .f .altri { margin: 4px 0 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.pag-guida .f .altri summary { padding: 14px 0; font-size: 15px; font-weight: 600; color: var(--navy); }
+.pag-guida .f .altri[open] summary { margin-bottom: 6px; }
+.pag-guida .f .hp { position: absolute; left: -9999px; }
+.pag-guida .f .msg { display: none; margin-bottom: 20px; padding: 16px 18px; font-size: 15px; line-height: 1.5; border: 1px solid; }
+.pag-guida .f .msg.ok { display: block; border-color: #2E6B4F; background: #EAF3EE; color: #1D4A35; }
+.pag-guida .f .msg.err { display: block; border-color: #9B2C2C; background: #FBEDED; color: #7A1F1F; }
+
+.principi { columns: 2; column-gap: 64px; margin: 48px 0 0; padding: 0; list-style: none; counter-reset: p; }
+.principi li { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); break-inside: avoid; counter-increment: p; font-size: 17px; line-height: 1.45; }
+.principi li::before { content: counter(p); font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1; color: var(--navy); }
+.inoltre { margin: 40px 0 0; max-width: 70ch; }
+section.chi { background: var(--white); }
+.pag-guida .chi .wrap { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 80px; align-items: center; }
+.pag-guida .chi img { width: 100%; height: auto; }
+.pag-guida .chi p { max-width: 62ch; }
+.pag-guida .chi .btn { margin-top: 18px; }
+
+.pag-guida dialog { width: calc(100% - 32px); max-width: 640px; padding: 40px; border: 0; background: var(--ivory); color: var(--text); }
+.pag-guida dialog::backdrop { background: rgba(14, 31, 58, .6); }
+.pag-guida dialog h3 { margin-bottom: 16px; font-size: 28px; }
+.pag-guida dialog p { margin: 0 0 12px; font-size: 15px; }
+
+@media (max-width: 1080px) {
+  .guida-mese .wrap, article.mese { grid-template-columns: 260px minmax(0, 1fr); gap: 48px; }
+  .hero.apre .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .hero.apre h1 { max-width: 18ch; }
+  .pag-guida .f { max-width: 640px; }
+  .altre .griglia { grid-template-columns: minmax(0, 1fr); }
+  .pag-guida .chi .wrap { grid-template-columns: 240px minmax(0, 1fr); gap: 48px; }
+}
+@media (max-width: 720px) {
+  .guida-mese .wrap, article.mese, .pag-guida .chi .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .guida-mese .libro, article.mese .libro { width: 230px; margin: 0 auto; }
+  article.mese { padding: 32px 22px; }
+  .testo .azioni .btn { width: 100%; }
+  .gcard { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; padding: 22px; }
+  .hero.apre .copertina { width: 210px; margin: 32px auto 0; }
+  .pag-guida .f { padding: 26px; }
+  .pag-guida .f .row { grid-template-columns: minmax(0, 1fr); }
+  .principi { columns: 1; }
+  .pag-guida .chi img { max-width: 240px; }
+  .pag-guida dialog { padding: 26px; }
+}

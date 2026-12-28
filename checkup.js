@@ -2,8 +2,9 @@
    BUSINESS CHECK-UP (2026-12-27) — questionario di Carlo Partipilo Papalia dentro la home (#check-up).
    Domande, risposte, punteggi e consigli sono quelli del file originale "Business_Checkup.html":
    non modificarli senza il suo ok. Lo stile è in strumenti.css.
-   Prima delle domande si compilano i dati di base (nome, cognome, telefono, email) e, volendo, quelli facoltativi.
-   Alla fine dati e risultato vanno insieme nella scheda "Business Check-up" del foglio iscrizioni
+   Si compila senza lasciare nessun dato (richiesta di Carlo e Lorenzo, 2026-12-28): alla fine le risposte vanno,
+   anonime, nella scheda "Business Check-up" del foglio iscrizioni. Sotto il report c'è "Vuoi che ne parliamo insieme?":
+   chi vuole lascia i contatti, che si aggiungono alla stessa riga, e se ha scritto l'email riceve il report per posta
    (azione 'checkup' dello script Google). Se cambiano le domande, aggiornare anche CHECKUP_GRUPPI nel file .gs.
    ===================================================================== */
 (function () {
@@ -20,7 +21,7 @@ const app = document.getElementById('checkup-app');
 if (!app) return;
 const sezione = document.getElementById('check-up');
 const answers = Array(qs.length).fill(null);
-let i = 0, ultimoInvio = '', persona = null, riservaUsata = false;
+let i = 0, ultimoInvio = '', persona = null, esitoContatto = '';
 const idCheckup = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 
 function mostra(html, report) {
@@ -38,20 +39,28 @@ function allinea(sempre) {
 
 function start() {
   mostra('<div class="ck-box"><h3>Scopri le tue priorità</h3>' +
-    '<p>49 domande, circa 10–12 minuti. Rispondi pensando alla situazione reale, non a quella desiderata.</p>' +
-    '<p>Il risultato è un’autovalutazione orientativa, non una diagnosi professionale. Al termine i tuoi dati e le risposte vengono salvati da OSM Business Club Bologna.</p>' +
-    '<form class="f ck-dati" id="form-checkup" novalidate><div class="msg" id="ck-msg" role="alert"></div><div class="row">' +
-      campo('nome', 'Nome', 'Nome', 'autocomplete="given-name" required') + campo('cognome', 'Cognome', 'Cognome', 'autocomplete="family-name" required') +
-      campo('telefono', 'Numero di telefono', 'Telefono', 'type="tel" autocomplete="tel" required') + campo('email', 'Email', 'Email', 'type="email" autocomplete="email" required') +
-    '</div><details class="altri"><summary>Aggiungi altri dati <span class="opt">(facoltativi)</span></summary><div class="row">' +
+    '<p>49 domande, circa 10–12 minuti. Nessuna registrazione: rispondi pensando alla situazione reale, non a quella desiderata.</p>' +
+    '<p>Il risultato è un’autovalutazione orientativa, non una diagnosi professionale. Al termine le risposte vengono salvate in forma anonima, senza nome né contatti.</p>' +
+    '<button type="button" class="btn btn-dark" data-ck="inizia">Inizia il check-up</button></div>');
+}
+
+/* ---------- in fondo al report: "Vuoi che ne parliamo insieme?" ---------- */
+function parliamone() {
+  const testo = '<div><h3 tabindex="-1" data-parliamone>' + (esitoContatto ? 'Grazie!' : 'Vuoi che ne parliamo insieme?') + '</h3>';
+  if (esitoContatto) return testo + '<p>' + esitoContatto + '</p></div>';
+  return testo + '<p>Se ti va, un consulente del Club guarda con te questo risultato e le tre aree da cui partire.</p>' +
+    '<p>Lascia solo i dati che preferisci: ci basta un’email o un numero di telefono per risponderti. Se scrivi l’email, ti mandiamo anche il report.</p></div>' +
+    '<form class="f" id="form-checkup" novalidate><div class="msg" id="ck-msg" role="alert"></div><div class="row">' +
+      campo('nome', 'Nome', 'Nome', 'autocomplete="given-name"') + campo('cognome', 'Cognome', 'Cognome', 'autocomplete="family-name"') +
+      campo('telefono', 'Numero di telefono', 'Telefono', 'type="tel" autocomplete="tel"') + campo('email', 'Email', 'Email', 'type="email" autocomplete="email"') +
+    '</div><details class="altri"><summary>Aggiungi altri dati</summary><div class="row">' +
       campo('azienda', 'Azienda', 'Azienda', 'autocomplete="organization"') +
-      scelta('ruolo', 'Ruolo in azienda', 'Ruolo', elenco('g-ruolo')) + scelta('collaboratori', 'Collaboratori in azienda', 'Collaboratori', elenco('g-collaboratori')) +
+      scelta('ruolo', 'Ruolo in azienda', 'Ruolo', elenco('ruolo')) + scelta('collaboratori', 'Collaboratori in azienda', 'Collaboratori', elenco('collaboratori')) +
       scelta('consulente', 'Consulente che ti ha invitato', 'Consulente', elenco('consulente')) +
     '</div><div class="fld"><label for="ck-note">Messaggio</label><textarea id="ck-note" name="Messaggio"></textarea></div></details>' +
     '<input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-    '<label class="check"><input type="checkbox" id="ck-privacy" required><span>Ho letto l\'<a href="#" data-privacy>informativa privacy</a> e acconsento al trattamento dei miei dati e delle mie risposte per il Business Check-up.</span></label>' +
-    '<label class="check"><input type="checkbox" name="Ricontatto" value="Sì"><span>Vorrei essere ricontattato da OSM Business Club Bologna. <span class="opt">(facoltativo)</span></span></label>' +
-    '<button type="submit" class="btn btn-dark" id="ck-inizia">Inizia il check-up</button></form></div>');
+    '<label class="check"><input type="checkbox" id="ck-privacy"><span>Ho letto l\'<a href="#" data-privacy>informativa privacy</a> e acconsento a usare i miei dati e le mie risposte per ricontattarmi e inviarmi il report.</span></label>' +
+    '<button type="submit" class="btn btn-dark" id="ck-invia">Sì, parliamone</button></form>';
 }
 function campo(id, etichetta, nome, attributi) {
   return '<div class="fld"><label for="ck-' + id + '">' + etichetta + '</label><input id="ck-' + id + '" name="' + nome + '" ' + attributi + '></div>';
@@ -64,18 +73,33 @@ function elenco(id) { const s = document.getElementById(id); return s ? s.innerH
 
 app.addEventListener('submit', function (e) {
   e.preventDefault();
-  const f = e.target, msg = document.getElementById('ck-msg');
-  function errore(testo, c) { msg.className = 'msg err'; msg.textContent = testo; c.focus(); }
-  const campi = [['Nome', 'il nome'], ['Cognome', 'il cognome'], ['Telefono', 'il numero di telefono'], ['Email', "l'indirizzo email"]];
-  for (const [n, testo] of campi) if (!f.elements[n].value.trim()) return errore('Inserisci ' + testo + '.', f.elements[n]);
-  if (f.elements.Telefono.value.replace(/\D/g, '').length < 6) return errore('Controlla il numero di telefono: sembra incompleto.', f.elements.Telefono);
-  if (!f.elements.Email.checkValidity()) return errore("Controlla l'indirizzo email: sembra incompleto.", f.elements.Email);
+  const f = e.target, msg = document.getElementById('ck-msg'), btn = document.getElementById('ck-invia');
+  function errore(testo, campo) { msg.className = 'msg err'; msg.innerHTML = testo; if (campo) campo.focus(); }
+  const d = {};
+  new FormData(f).forEach(function (v, k) { v = String(v).trim(); if (v) d[k] = v; });
+  if (d.botcheck) return;                       // compilato solo dai programmi automatici
+  if (!d.Email && !d.Telefono) return errore('Per risponderti ci serve almeno un’email o un numero di telefono.', f.elements.Email);
+  if (d.Telefono && d.Telefono.replace(/\D/g, '').length < 6) return errore('Controlla il numero di telefono: sembra incompleto.', f.elements.Telefono);
+  if (d.Email && !f.elements.Email.checkValidity()) return errore("Controlla l'indirizzo email: sembra incompleto.", f.elements.Email);
   const ok = document.getElementById('ck-privacy');
-  if (!ok.checked) return errore("Per iniziare serve il consenso all'informativa privacy.", ok);
-  persona = {};
-  new FormData(f).forEach(function (v, k) { persona[k] = String(v).trim(); });
-  persona.Ricontatto = persona.Ricontatto || 'No';
-  render(); allinea(true);
+  if (!ok.checked) return errore("Per lasciarci i tuoi dati serve il consenso all'informativa privacy.", ok);
+
+  d.Ricontatto = 'Sì';
+  btn.disabled = true; btn.textContent = 'Invio in corso…';
+  const r = answers.join('');
+  invia(Object.assign({}, d, { contatto: true })).then(function (x) {
+    if (!x.ok || x.url !== 'report') throw new Error(x.messaggio);
+    return x.messaggio === 'report-inviato';
+  }).catch(function () { return riserva(d); }).then(function (reportInviato) {
+    persona = d; ultimoInvio = r;
+    esitoContatto = 'Abbiamo ricevuto la tua richiesta: ti ricontattiamo presto.' +
+      (reportInviato ? ' Il report è in arrivo a ' + d.Email.replace(/[&<>"']/g, '') + ': se non lo trovi, controlla nella posta indesiderata.' : ' Se vuoi conservare il report, usa “Stampa / salva PDF” qui sopra.');
+    app.querySelector('.ck-parliamone').innerHTML = parliamone();
+    app.querySelector('[data-parliamone]').focus();
+  }).catch(function () {
+    btn.disabled = false; btn.textContent = 'Sì, parliamone';
+    errore('Non siamo riusciti a inviare la richiesta. Scrivici a <a href="mailto:info@osmbusinessclubbologna.it">info@osmbusinessclubbologna.it</a> o chiama il 331 320 5200.');
+  });
 });
 
 function render() {
@@ -111,35 +135,33 @@ function report() {
     '<div class="ck-box"><h3>Risultati aziendali dichiarati</h3>' + qs.map((x, k) => x.gi === 8 ? bar(x.q, answers[k] * 25) : '').join('') + '<p class="ck-legenda">Questi risultati non concorrono all’indice gestionale.</p></div>' +
     '<div class="ck-box"><h3>Piano di lavoro: 90 giorni</h3><div class="ck-piano">' + scores.slice(0, 3).map((x, j) => '<div><h4>Giorni ' + (j * 30 + 1) + '–' + ((j + 1) * 30) + '</h4><p>' + actions[x.gi] + ' Definisci un responsabile, una scadenza e una misura del risultato.</p></div>').join('') + '</div>' +
       '<p class="ck-legenda">Indicazioni automatiche orientative, da verificare nel contesto aziendale.</p>' +
-      '<div class="ck-nav"><button type="button" class="btn btn-outline" data-ck="rivedi">Rivedi risposte</button><button type="button" class="btn btn-dark" data-ck="stampa">Stampa / salva PDF</button></div></div>', true);
+      '<div class="ck-nav"><button type="button" class="btn btn-outline" data-ck="rivedi">Rivedi risposte</button><button type="button" class="btn btn-dark" data-ck="stampa">Stampa / salva PDF</button></div></div>' +
+    '<div class="ck-box ck-parliamone">' + parliamone() + '</div>', true);
   salva();
 }
 
-/* Dati e risultato nel foglio. Chi rivede le risposte aggiorna la propria riga (stesso id), non ne crea un'altra.
-   Se l'invio non riesce il report si vede comunque.
-   RISERVA: se lo script su Google non conferma di aver salvato i contatti (versione vecchia o errore),
-   nome, contatti e punteggio arrivano al Club via mail con Web3Forms, una volta sola. */
+/* Risposte nel foglio, anonime finché la persona non lascia i contatti. Chi rivede le risposte aggiorna la propria riga (stesso id).
+   Se l'invio non riesce il report si vede comunque. */
+function invia(extra) {
+  return fetch(CONFERMA_URL, {
+    method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({}, extra, { azione: 'checkup', sede: 'bologna', id: idCheckup, risposte: answers }))
+  }).then(function (x) { return x.json(); });
+}
 function salva() {
   const r = answers.join('');
-  if (persona.botcheck || r === ultimoInvio || typeof CONFERMA_URL === 'undefined' || !CONFERMA_URL) return;
+  if (r === ultimoInvio) return;
   ultimoInvio = r;
-  fetch(CONFERMA_URL, {
-    method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(Object.assign({}, persona, { azione: 'checkup', sede: 'bologna', id: idCheckup, risposte: answers }))
-  }).then(function (x) { return x.json(); }).then(function (x) {
-    if (!x.ok || x.url !== 'contatti') throw new Error(x.messaggio);
-  }).catch(riserva);
+  invia(persona).catch(function () { ultimoInvio = ''; });
 }
-function riserva() {
-  ultimoInvio = '';
-  if (riservaUsata) return;
-  riservaUsata = true;
-  const c = calcola(), d = { access_key: WEB3FORMS_KEY, subject: 'Business Check-up compilato: ' + persona.Nome + ' ' + persona.Cognome + ' (non salvato nel foglio)', from_name: 'Sito OSM Business Club Bologna' };
-  Object.keys(persona).forEach(function (k) { if (k !== 'botcheck') d[k] = persona[k]; });
+/* RISERVA: se lo script su Google non risponde o è una versione vecchia, richiesta e punteggi arrivano al Club via Web3Forms */
+function riserva(p) {
+  const c = calcola(), d = { access_key: WEB3FORMS_KEY, subject: 'Vuole parlare del suo Business Check-up: ' + ([p.Nome, p.Cognome].filter(Boolean).join(' ') || p.Email || p.Telefono), from_name: 'Sito OSM Business Club Bologna' };
+  Object.keys(p).forEach(function (k) { d[k] = p[k]; });
   d['Indice di maturità gestionale'] = c.total + '/100 · ' + status(c.total);
   c.scores.forEach(function (x) { d[x.g] = x.s + '/100'; });
-  fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) })
-    .catch(function () { riservaUsata = false; });
+  return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) })
+    .then(function (x) { return x.json(); }).then(function (x) { if (String(x.success) !== 'true') throw new Error(x.message); return false; });
 }
 
 app.addEventListener('change', function (e) {

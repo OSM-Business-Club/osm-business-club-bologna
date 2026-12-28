@@ -1,4 +1,4 @@
-/* STRUMENTI PER L'IMPRENDITORE (2026-12-27): Business Check-up (#check-up, vedi checkup.js) e guida gratuita (#guida, vedi guida.js).
+/* STRUMENTI PER L'IMPRENDITORE (2026-12-27): Business Check-up (#check-up, vedi checkup.js) e menu della home. Le guide sono in guide.css.
    Usa colori, caratteri e bottoni della home. */
 
 /* ---------- Business Check-up ---------- */
@@ -26,8 +26,12 @@
 .ck-op:has(input:checked) { border-color: var(--navy); background: var(--ivory); }
 .ck-op:has(input:focus-visible) { outline: 2px solid var(--navy); outline-offset: 2px; }
 .ck-op input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--navy); outline: none; }
-.checkup form.ck-dati { margin-top: 28px; padding: 0; background: none; }
-.ck-dati .check + .check { margin-top: -10px; }
+/* "Vuoi che ne parliamo insieme?": in fondo al report, tutto facoltativo */
+.ck-parliamone { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
+.ck-parliamone h3 { font-size: clamp(32px, 3.4vw, 44px); color: var(--ivory); }
+.ck-parliamone h3:focus { outline: none; }
+.checkup .ck-parliamone form.f { padding: 32px; }
+.ck-parliamone a { color: inherit; }
 .ck-nav { display: flex; justify-content: space-between; gap: 14px; margin-top: 26px; }
 .ck-nav .btn:disabled { opacity: .35; cursor: default; }
 
@@ -48,12 +52,7 @@
 .ck-due { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .ck-piano { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 
-/* ---------- Guida gratuita ---------- */
-.guida .guida-testo { display: grid; gap: 28px; margin-top: 40px; }
-.guida .copertina { width: 100%; max-width: 340px; height: auto; }   /* mockup del libro */
-.guida ul { list-style: none; margin: 0; padding: 0; }
-.guida li { padding: 12px 0; border-top: 1px solid var(--navy-line); font-size: 16px; line-height: 1.45; color: var(--on-navy); }
-.guida li:last-child { border-bottom: 1px solid var(--navy-line); }
+/* ---------- dati facoltativi nei moduli ---------- */
 .f .altri { margin: 4px 0 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .f .altri summary { padding: 14px 0; font-size: 15px; font-weight: 600; color: var(--navy); }
 .f .altri[open] summary { margin-bottom: 6px; }
@@ -61,13 +60,13 @@
 @media (max-width: 1080px) {
   .checkup .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .ck-aree { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
-  .ck-indice { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .guida .guida-testo { max-width: 520px; }
+  .ck-indice, .ck-parliamone { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 @media (max-width: 640px) {
   .ck-aree { display: none; }
   .ck-box { padding: 26px 20px; }
   .ck-box legend { font-size: 25px; min-height: 3.45em; }
+  .checkup .ck-parliamone form.f { padding: 24px 18px; }
   .ck-due, .ck-piano { grid-template-columns: minmax(0, 1fr); }
   .ck-piano { gap: 8px; }
   .ck-nav .btn { flex: 1; padding: 16px 12px; white-space: normal; }
@@ -76,7 +75,7 @@
 /* ---------- stampa del solo report ---------- */
 @media print {
   body.stampa-checkup { background: #fff; font-size: 11pt; }
-  body.stampa-checkup > *:not(main), body.stampa-checkup main > *:not(#check-up), body.stampa-checkup .ck-nav { display: none !important; }
+  body.stampa-checkup > *:not(main), body.stampa-checkup main > *:not(#check-up), body.stampa-checkup .ck-nav, body.stampa-checkup .ck-parliamone { display: none !important; }
   body.stampa-checkup #check-up { padding: 0; }
   body.stampa-checkup .wrap { max-width: none; padding: 0; gap: 14pt !important; }
   body.stampa-checkup .rv { opacity: 1 !important; transform: none !important; }
