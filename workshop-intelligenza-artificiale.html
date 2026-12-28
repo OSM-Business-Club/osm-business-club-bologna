@@ -708,6 +708,9 @@
     .about .net { width: 320px; height: 260px; right: -90px; bottom: -70px; }
     .facts b { font-size: 20px; }
   }
+  /* telefono: la mail lunga nei contatti e le entrate laterali non allargano la pagina (2026-12-28) */
+  body { overflow-x: clip; }
+  .contacts .wrap > *, .clist li > * { min-width: 0; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -1223,7 +1226,7 @@ function coriandoli() {
   document.querySelector('.invite h1').classList.add('lit');
 
   // rete nell'apertura: punti avorio che si muovono piano e si collegano quando sono vicini;
-  // ogni tanto un segnale azzurro corre lungo un collegamento. Si ferma quando l'apertura non è visibile.
+  // ogni tanto un segnale luminoso corre lungo un collegamento. Si ferma quando l'apertura non è visibile.
   var hero = document.querySelector('.hero'), cv = document.getElementById('bubbles'), cx = cv.getContext('2d');
   var nodi = [], segnali = [], W, H, DIST, attivo = true, dpr = Math.min(window.devicePixelRatio || 1, 2);
   function misura() { W = hero.offsetWidth; H = hero.offsetHeight; DIST = Math.min(170, W / 6); cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
